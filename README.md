@@ -55,6 +55,7 @@ Disusun selaras penuh dengan materi perkuliahan [`references/materi-dosen/AI_Sis
 | **5. Pemetaan Slide PDF Dosen (Slide 01–18)** | 🎯 **[`docs/PEMETAAN_MATERI_PDF_DOSEN.md`](docs/PEMETAAN_MATERI_PDF_DOSEN.md)** <br/>📑 [`references/materi-dosen/AI_Sistem_Rekomendasi_Visual.pdf`](references/materi-dosen/AI_Sistem_Rekomendasi_Visual.pdf) | Menjelaskan secara persis setiap halaman PDF dosen diterapkan di fitur mana, rumus apa, dan file Rust mana. |
 | **6. Prediksi Pertanyaan & Jawaban Dosen (Q&A)** | 🎤 **[`docs/PANDUAN_TANYA_JAWAB_DOSEN.md`](docs/PANDUAN_TANYA_JAWAB_DOSEN.md)** | Skenario demo live 5 menit + 12 jawaban tajam untuk pertanyaan sidang/presentasi dosen AI. |
 | **7. Panduan Khusus Anggota Pengguna Windows** | 🪟 **[`docs/PANDUAN_WINDOWS_DAN_FIREBASE.md`](docs/PANDUAN_WINDOWS_DAN_FIREBASE.md)** | Cara jalan 1-klik di Windows 10/11 (tanpa perlu install Rust!) maupun dari source code. |
+| **8. Slide Presentasi Monokrom & Bukti E2E Live** | 📊 **[`docs/Presentasi-KarirAI-Monokrom.pptx`](docs/Presentasi-KarirAI-Monokrom.pptx)** <br/>📄 **[`docs/Presentasi-KarirAI-Monokrom.pdf`](docs/Presentasi-KarirAI-Monokrom.pdf)** <br/>📂 [`docs/e2e-live/`](docs/e2e-live/) | 15 slide presentasi monokrom ramah narator (+ Speaker Notes tiap slide) & 13 bukti screenshot E2E live (14/14 skenario Playwright lulus). |
 
 ---
 

@@ -1,0 +1,72 @@
+[
+  {
+    "test": "Koneksi & Sinkronisasi Firebase Firestore Emulator",
+    "status": "PASS",
+    "detail": "Firebase Emulator (Firestore 127.0.0.1:8088 + Auth 127.0.0.1:9098) | 60 jobs, 12 users, 336 interactions (index 2077 us)"
+  },
+  {
+    "test": "Rekomendasi Persona Dina (USR-01 — Fresh Graduate)",
+    "status": "PASS",
+    "detail": "Top-1: AI & Recommender Systems Engineer (NLP / TF-IDF)"
+  },
+  {
+    "test": "White-Box AI Inspector (TF-IDF, Pearson, Multi-Criteria, Hybrid)",
+    "status": "PASS",
+    "detail": "Seluruh vektor & rumus tampil 4 desimal"
+  },
+  {
+    "test": "Hard Constraint Filtering (Slide 14)",
+    "status": "PASS",
+    "detail": "36 lowongan tidak memenuhi syarat wajib Anda"
+  },
+  {
+    "test": "Kontras Persona Bima (USR-02 — Systems Engineer)",
+    "status": "PASS",
+    "detail": "Top-1 berubah total -> Competitive Algorithm & Distributed Rust Engineer"
+  },
+  {
+    "test": "Switch 4 Metode Algoritma Secara Live",
+    "status": "PASS",
+    "detail": "CB, CF, Hybrid Klasik, Hybrid Multi-Criteria jalan mulus"
+  },
+  {
+    "test": "Tab Aktivitas & Tetangga Collaborative Filtering (Pearson)",
+    "status": "PASS",
+    "detail": "Matriks kemiripan tetangga tampil real"
+  },
+  {
+    "test": "Tab Evaluasi Ablasi AI",
+    "status": "PASS",
+    "detail": "Precision@3 76.39%, NDCG@5 95.01%, CSR 100.0% terverifikasi"
+  },
+  {
+    "test": "Simulasi Interaktif Materi PDF Dosen (Slide 09-17)",
+    "status": "PASS",
+    "detail": "4.40 vs 3.60 & syarat tantangan >= 4.0 terverifikasi"
+  },
+  {
+    "test": "Panel Status Firebase & Katalog 60 Lowongan",
+    "status": "PASS",
+    "detail": "Terhubung langsung ke Firebase Emulator"
+  },
+  {
+    "test": "Persistensi Interaksi Real-Time ke Firestore",
+    "status": "PASS",
+    "detail": "Simpan/rating sukses (Lowongan disimpan.)"
+  },
+  {
+    "test": "Toggle Tema Gelap <-> Terang",
+    "status": "PASS",
+    "detail": "Mode terang aktif & tersimpan"
+  },
+  {
+    "test": "Responsivitas Mobile 390px",
+    "status": "PASS",
+    "detail": "Zero horizontal overflow"
+  },
+  {
+    "test": "Bukti Visual Firebase Emulator UI (:4040)",
+    "status": "PASS",
+    "detail": "Koleksi jobs, users, interactions, recommendation_logs aktif"
+  }
+]
