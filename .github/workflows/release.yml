@@ -91,24 +91,27 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ github.event.inputs.tag || github.ref_name }}
         run: |
-          cat << 'EOF' > /tmp/release_notes.md
-          ### Paket Rilis Siap Pakai (Tanpa Perlu Install Rust / Kompilasi!)
+          cat << EOF > /tmp/release_notes.md
+          ### Paket Rilis Siap Pakai ${TAG} (Tanpa Perlu Install Rust / Kompilasi!)
 
-          Dirancang khusus agar seluruh anggota kelompok (khususnya pengguna **Windows 10/11**) maupun dosen penguji dapat langsung menjalankan aplikasi dalam **1 klik**:
+          Dirancang khusus agar seluruh anggota kelompok (khususnya pengguna **Windows 10/11**) maupun dosen penguji dapat langsung menjalankan aplikasi beserta database **Google Firebase Emulator** dalam **1 klik**:
 
-          #### 1. Windows 10 / 11 (`x86_64`)
-          1. Unduh **`karir-ai-v1.3.0-windows-x86_64.zip`** lalu klik kanan -> **Extract All...**
-          2. Buka folder hasil ekstrak, lalu klik dua kali **`start.bat`** -> server langsung menyala dan membuka **`http://127.0.0.1:3000`** di browser!
+          #### 1. Windows 10 / 11 (\`x86_64\`) — Unduh Langsung
+          - **Direct Download (Latest):** [\`karir-ai-windows-x86_64.zip\`](https://github.com/${{ github.repository }}/releases/latest/download/karir-ai-windows-x86_64.zip) (identik dengan \`karir-ai-${TAG}-windows-x86_64.zip\`)
+          1. Klik kanan file \`.zip\` -> **Extract All...**
+          2. Buka folder hasil ekstrak, lalu klik dua kali **\`start.bat\`** -> otomatis memilih Java >= 21, menyalakan Firebase Auth & Cloud Firestore Emulator (\`:4040\`), menyinkronkan 60 loker + 12 persona + 336 interaksi, dan membuka **\`http://127.0.0.1:3000\`** di browser!
           3. Tersedia juga:
-             - **`start-firebase-emulator.bat`**: menyalakan Firebase Auth & Cloud Firestore Emulator lokal beserta Dashboard UI di `http://127.0.0.1:4040`.
-             - **`cek-evaluasi-ai.bat`**: mencetak tabel evaluasi ilmiah (`Precision@3`, `Precision@5`, `Recall@5`, `F1@5`, `NDCG@5`, dan latensi Rust) di terminal.
+             - **\`start-offline.bat\`**: mode cepat tanpa Java/Firebase CLI (memakai penyimpanan mirror lokal).
+             - **\`reset-data.bat\`**: mereset database ke kondisi awal.
+             - **\`cek-evaluasi-ai.bat\`**: mencetak studi kasus slide dosen & tabel evaluasi ilmiah (\`Precision@K\`, \`NDCG@K\`, \`CSR\`, latensi Rust).
+             - **\`docs/Presentasi-KarirAI-Monokrom.pptx\` & \`.pdf\`**: slide presentasi monokrom 15 halaman + Speaker Notes sudah ikut dikemas.
 
-          #### 2. Linux (`x86_64`)
-          ```bash
-          curl -fL https://github.com/${{ github.repository }}/releases/latest/download/karir-ai-${TAG}-linux-x86_64.tar.gz | tar -xz
+          #### 2. Linux (\`x86_64\`)
+          \`\`\`bash
+          curl -fL https://github.com/${{ github.repository }}/releases/latest/download/karir-ai-linux-x86_64.tar.gz | tar -xz
           cd karir-ai-${TAG}-linux-x86_64
-          ./start.sh
-          ```
+          ./start.sh --emulator
+          \`\`\`
           EOF
 
           for attempt in 1 2 3 4 5 6; do

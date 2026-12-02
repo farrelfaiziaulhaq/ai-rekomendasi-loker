@@ -12,6 +12,19 @@ Disusun selaras penuh dengan materi perkuliahan [`references/materi-dosen/AI_Sis
 
 ---
 
+## Unduh Cepat Latest Release (1 Klik — Tanpa Install Rust)
+
+> Selalu mengarah otomatis ke **tag release terbaru** ([`releases/latest`](https://github.com/farrelfaiziaulhaq/ai-rekomendasi-loker/releases/latest)). Cukup unduh, ekstrak, lalu klik dua kali **`start.bat`**.
+
+| Platform / Berkas | Tautan Unduh Langsung (Latest Release) | Cara Jalankan |
+|---|---|---|
+| **Windows 10 / 11 (`x86_64`)** | [**Download `karir-ai-windows-x86_64.zip`**](https://github.com/farrelfaiziaulhaq/ai-rekomendasi-loker/releases/latest/download/karir-ai-windows-x86_64.zip) | Extract All -> klik dua kali **`start.bat`** (otomatis nyalakan Firebase Emulator + sinkronisasi DB + buka `:3000`) |
+| **Linux (`x86_64`)** | [**Download `karir-ai-linux-x86_64.tar.gz`**](https://github.com/farrelfaiziaulhaq/ai-rekomendasi-loker/releases/latest/download/karir-ai-linux-x86_64.tar.gz) | `tar -xzf karir-ai-linux-x86_64.tar.gz && cd karir-ai-*-linux-x86_64 && ./start.sh --emulator` |
+| **Semua Aset & Checksum SHA256** | [**Buka Halaman Latest Release (`v1.4.0`)**](https://github.com/farrelfaiziaulhaq/ai-rekomendasi-loker/releases/latest) | Termasuk arsip berversi (`karir-ai-v1.4.0-*`) & berkas `.sha256` |
+| **Slide Presentasi Monokrom** | [**`.pptx` (15 Slide + Speaker Notes)**](https://github.com/farrelfaiziaulhaq/ai-rekomendasi-loker/raw/main/docs/Presentasi-KarirAI-Monokrom.pptx) · [**`.pdf`**](docs/Presentasi-KarirAI-Monokrom.pdf) | Langsung siap presentasi (juga sudah ikut dikemas di dalam `.zip` rilis) |
+
+---
+
 ## Demo Visual Proyek (Showcase Banner, Walkthrough GIF & Video)
 
 ![Showcase Banner KarirAI](docs/media/showcase-banner.png)
@@ -61,12 +74,15 @@ Disusun selaras penuh dengan materi perkuliahan [`references/materi-dosen/AI_Sis
 
 ## Cara Paling Simpel Menjalankan Proyek (Windows 10/11 & Linux)
 
-### Opsi A: Paling Mudah untuk Kelompok di Windows, Unduh ZIP Release (Tanpa Install Rust!)
+### Opsi A: Paling Mudah untuk Kelompok di Windows, Unduh ZIP Release Terbaru (Tanpa Install Rust!)
 
-1. Buka halaman **[GitHub Releases Terbaru](https://github.com/farrelfaiziaulhaq/ai-rekomendasi-loker/releases/latest)**.
-2. Unduh **`karir-ai-v1.3.0-windows-x86_64.zip`**, klik kanan -> **Extract All...**
-3. Klik dua kali **`start.bat`** → server langsung aktif dan otomatis membuka **`http://127.0.0.1:3000`** di browser!
-   - Tersedia juga **`start-firebase-emulator.bat`** (menyalakan dashboard Firebase Firestore Emulator di `http://127.0.0.1:4040`) dan **`cek-evaluasi-ai.bat`** (mencetak tabel metrik evaluasi AI di Command Prompt).
+1. Klik tautan unduh langsung terbaru: **[`karir-ai-windows-x86_64.zip`](https://github.com/farrelfaiziaulhaq/ai-rekomendasi-loker/releases/latest/download/karir-ai-windows-x86_64.zip)** (atau pilih manual di **[GitHub Releases Terbaru](https://github.com/farrelfaiziaulhaq/ai-rekomendasi-loker/releases/latest)**).
+2. Klik kanan file `.zip` -> **Extract All...**
+3. Klik dua kali **`start.bat`** → otomatis memilih Java >= 21, menyalakan **Firebase Auth (`:9098`) & Cloud Firestore Emulator (`:8088`, UI `:4040`)**, menyinkronkan 60 lowongan + 12 persona + 336 interaksi, dan langsung membuka **`http://127.0.0.1:3000`** di browser!
+   - **`start-offline.bat`**: mode cepat tanpa perlu Java/Firebase CLI (memakai mirror penyimpanan lokal).
+   - **`reset-data.bat`**: mereset seluruh data kembali ke kondisi awal dataset lalu menjalankan ulang aplikasi.
+   - **`cek-evaluasi-ai.bat`**: mencetak studi kasus slide PDF dosen & tabel metrik evaluasi ilmiah AI di Command Prompt.
+   - **`docs/Presentasi-KarirAI-Monokrom.pptx` & `.pdf`**: slide presentasi monokrom 15 halaman sudah ikut dikemas di dalam folder hasil ekstrak.
 
 ### Opsi B: Jalankan dari Source Code
 
