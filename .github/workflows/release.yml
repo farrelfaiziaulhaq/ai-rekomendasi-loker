@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag versi rilis (contoh: v1.0.0)"
+        description: "Tag versi rilis (contoh: v1.5.0)"
         required: true
-        default: "v1.0.0"
+        default: "v1.5.0"
 
 permissions:
   contents: write
@@ -92,19 +92,24 @@ jobs:
           TAG: ${{ github.event.inputs.tag || github.ref_name }}
         run: |
           cat << EOF > /tmp/release_notes.md
-          ### Paket Rilis Siap Pakai ${TAG} (Tanpa Perlu Install Rust / Kompilasi!)
+          ### Paket Rilis Siap Pakai ${TAG} — Sekali Run Jalan & Lengkap Audit E2E (Tanpa Install Rust!)
 
-          Dirancang khusus agar seluruh anggota kelompok (khususnya pengguna **Windows 10/11**) maupun dosen penguji dapat langsung menjalankan aplikasi beserta database **Google Firebase Emulator** dalam **1 klik**:
+          Dirancang khusus agar seluruh anggota kelompok (khususnya pengguna **Windows 10/11**) maupun dosen penguji **UAS Artificial Intelligence** dapat langsung menjalankan aplikasi, database **Dual-Engine Google Firebase + Mirror Lokal Atomik**, workbook **Excel Algoritma Dinamis (842 Rumus)**, serta diagram **Microsoft Visio E2E** dalam **1 klik**:
 
           #### 1. Windows 10 / 11 (\`x86_64\`) — Unduh Langsung
           - **Direct Download (Latest):** [\`karir-ai-windows-x86_64.zip\`](https://github.com/${{ github.repository }}/releases/latest/download/karir-ai-windows-x86_64.zip) (identik dengan \`karir-ai-${TAG}-windows-x86_64.zip\`)
           1. Klik kanan file \`.zip\` -> **Extract All...**
-          2. Buka folder hasil ekstrak, lalu klik dua kali **\`start.bat\`** -> otomatis memilih Java >= 21, menyalakan Firebase Auth & Cloud Firestore Emulator (\`:4040\`), menyinkronkan 60 loker + 12 persona + 336 interaksi, dan membuka **\`http://127.0.0.1:3000\`** di browser!
-          3. Tersedia juga:
-             - **\`start-offline.bat\`**: mode cepat tanpa Java/Firebase CLI (memakai penyimpanan mirror lokal).
-             - **\`reset-data.bat\`**: mereset database ke kondisi awal.
-             - **\`cek-evaluasi-ai.bat\`**: mencetak studi kasus slide dosen & tabel evaluasi ilmiah (\`Precision@K\`, \`NDCG@K\`, \`CSR\`, latensi Rust).
-             - **\`docs/Presentasi-KarirAI-Monokrom.pptx\` & \`.pdf\`**: slide presentasi monokrom 15 halaman + Speaker Notes sudah ikut dikemas.
+          2. Buka folder hasil ekstrak, lalu klik dua kali **\`start.bat\`**:
+             - Bila Java >= 21 & Firebase CLI tersedia, otomatis menyalakan Firebase Auth (\`:9098\`) & Cloud Firestore Emulator (\`:8088\`, UI \`:4040\`) dan menyinkronkan utuh 60 loker + 12 persona + 336 interaksi.
+             - Bila laptop tanpa Java/Node/internet, **otomatis beralih tanpa gagal** ke *Dual-Engine Mirror Lokal Atomik* dalam \`< 1 detik\` dan membuka **\`http://127.0.0.1:3000\`**!
+          3. Peluncur & Artefak UAS yang sudah ikut dikemas di dalam folder:
+             - **\`start-offline.bat\`**: mode instan \`< 1 detik\` tanpa menyalakan emulator Java.
+             - **\`demo-kontras-bima.bat\`**: buka langsung skenario kontras Persona Bima + tab Hitungan AI 4 desimal.
+             - **\`demo-evaluasi-ai.bat\`**: buka langsung tab Evaluasi Ablasi, Simulasi Slide Dosen & Diagram Alur E2E.
+             - **\`reset-data.bat\`** & **\`cek-evaluasi-ai.bat\`**: reset dataset & cetak audit terminal (\`Precision@3 = 76.39%\`, \`NDCG@5 = 95.01%\`, \`CSR = 100%\`).
+             - **\`docs/Perhitungan-Algoritma-KarirAI.xlsx\`**: workbook Excel interaktif **8 Sheet · 842 Rumus Aktif** (TF-IDF, Pearson CF, MCRS, Hard Filter, Cold-Start, NDCG@K + 3 Grafik Live).
+             - **\`docs/Analisa-dan-Audit-E2E-KarirAI.vsdx\`**: diagram **Microsoft Visio E2E 4 Halaman** (+ pratinjau SVG & \`AUDIT-DAN-ANALISA-E2E.md\`).
+             - **\`docs/Presentasi-KarirAI-Monokrom.pptx\` & \`.pdf\`** + **\`paper/KARYA_ILMIAH_SISTEM_REKOMENDASI_LOKER.pdf\` & \`.docx\`**.
 
           #### 2. Linux (\`x86_64\`)
           \`\`\`bash

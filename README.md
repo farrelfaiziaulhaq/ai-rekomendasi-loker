@@ -18,10 +18,12 @@ Disusun selaras penuh dengan materi perkuliahan [`references/materi-dosen/AI_Sis
 
 | Platform / Berkas | Tautan Unduh Langsung (Latest Release) | Cara Jalankan |
 |---|---|---|
-| **Windows 10 / 11 (`x86_64`)** | [**Download `karir-ai-windows-x86_64.zip`**](https://github.com/farrelfaiziaulhaq/ai-rekomendasi-loker/releases/latest/download/karir-ai-windows-x86_64.zip) | Extract All -> klik dua kali **`start.bat`** (otomatis nyalakan Firebase Emulator + sinkronisasi DB + buka `:3000`) |
-| **Linux (`x86_64`)** | [**Download `karir-ai-linux-x86_64.tar.gz`**](https://github.com/farrelfaiziaulhaq/ai-rekomendasi-loker/releases/latest/download/karir-ai-linux-x86_64.tar.gz) | `tar -xzf karir-ai-linux-x86_64.tar.gz && cd karir-ai-*-linux-x86_64 && ./start.sh --emulator` |
-| **Semua Aset & Checksum SHA256** | [**Buka Halaman Latest Release (`v1.4.0`)**](https://github.com/farrelfaiziaulhaq/ai-rekomendasi-loker/releases/latest) | Termasuk arsip berversi (`karir-ai-v1.4.0-*`) & berkas `.sha256` |
-| **Slide Presentasi Monokrom** | [**`.pptx` (15 Slide + Speaker Notes)**](https://github.com/farrelfaiziaulhaq/ai-rekomendasi-loker/raw/main/docs/Presentasi-KarirAI-Monokrom.pptx) · [**`.pdf`**](docs/Presentasi-KarirAI-Monokrom.pdf) | Langsung siap presentasi (juga sudah ikut dikemas di dalam `.zip` rilis) |
+| **Windows 10 / 11 (`x86_64`)** | [**Download `karir-ai-windows-x86_64.zip`**](https://github.com/farrelfaiziaulhaq/ai-rekomendasi-loker/releases/latest/download/karir-ai-windows-x86_64.zip) | Extract All -> klik dua kali **`start.bat`** (otomatis Dual-Engine Firebase Emulator / Auto-Failover Mirror Lokal + buka `:3000`) |
+| **Linux (`x86_64`)** | [**Download `karir-ai-linux-x86_64.tar.gz`**](https://github.com/farrelfaiziaulhaq/ai-rekomendasi-loker/releases/latest/download/karir-ai-linux-x86_64.tar.gz) | `tar -xzf karir-ai-linux-x86_64.tar.gz && cd karir-ai-*-linux-x86_64 && ./start.sh` |
+| **Semua Aset & Checksum SHA256** | [**Buka Halaman Latest Release (`v1.5.0`)**](https://github.com/farrelfaiziaulhaq/ai-rekomendasi-loker/releases/latest) | Termasuk arsip berversi (`karir-ai-v1.5.0-*`) & berkas `.sha256` |
+| **Workbook Excel Algoritma Dinamis** | [**`docs/Perhitungan-Algoritma-KarirAI.xlsx` (8 Sheet · 842 Rumus)**](https://github.com/farrelfaiziaulhaq/ai-rekomendasi-loker/raw/main/docs/Perhitungan-Algoritma-KarirAI.xlsx) | Seluruh algoritma AI (TF-IDF, Pearson, MCRS, Hard Filter, Cold-Start, NDCG@K) dapat diubah-ubah dinamis & menghasilkan output akurat |
+| **Diagram Microsoft Visio Audit E2E** | [**`docs/Analisa-dan-Audit-E2E-KarirAI.vsdx` (4 Halaman)**](https://github.com/farrelfaiziaulhaq/ai-rekomendasi-loker/raw/main/docs/Analisa-dan-Audit-E2E-KarirAI.vsdx) · [**Laporan E2E**](docs/AUDIT-DAN-ANALISA-E2E.md) | Swimlane E2E 5 lapisan, DFD Level 0 & 1, ERD Cloud Firestore + `RecommenderIndex`, & Peta Audit Ablasi (+ pratinjau `.svg`) |
+| **Slide Presentasi Monokrom** | [**`.pptx` (15 Slide + Speaker Notes)**](https://github.com/farrelfaiziaulhaq/ai-rekomendasi-loker/raw/main/docs/Presentasi-KarirAI-Monokrom.pptx) · [**`.pdf`**](docs/Presentasi-KarirAI-Monokrom.pdf) | Langsung siap presentasi (seluruh Excel, Visio, PPT, PDF & Paper sudah ikut dikemas di dalam `.zip` rilis) |
 
 ---
 
@@ -68,7 +70,23 @@ Disusun selaras penuh dengan materi perkuliahan [`references/materi-dosen/AI_Sis
 | **5. Pemetaan Slide PDF Dosen (Slide 01–18)** | 🎯 **[`docs/PEMETAAN_MATERI_PDF_DOSEN.md`](docs/PEMETAAN_MATERI_PDF_DOSEN.md)** <br/>📑 [`references/materi-dosen/AI_Sistem_Rekomendasi_Visual.pdf`](references/materi-dosen/AI_Sistem_Rekomendasi_Visual.pdf) | Menjelaskan secara persis setiap halaman PDF dosen diterapkan di fitur mana, rumus apa, dan file Rust mana. |
 | **6. Prediksi Pertanyaan & Jawaban Dosen (Q&A)** | 🎤 **[`docs/PANDUAN_TANYA_JAWAB_DOSEN.md`](docs/PANDUAN_TANYA_JAWAB_DOSEN.md)** | Skenario demo live 5 menit + 12 jawaban tajam untuk pertanyaan sidang/presentasi dosen AI. |
 | **7. Panduan Khusus Anggota Pengguna Windows** | 🪟 **[`docs/PANDUAN_WINDOWS_DAN_FIREBASE.md`](docs/PANDUAN_WINDOWS_DAN_FIREBASE.md)** | Cara jalan 1-klik di Windows 10/11 (tanpa perlu install Rust!) maupun dari source code. |
-| **8. Slide Presentasi Monokrom & Bukti E2E Live** | 📊 **[`docs/Presentasi-KarirAI-Monokrom.pptx`](docs/Presentasi-KarirAI-Monokrom.pptx)** <br/>📄 **[`docs/Presentasi-KarirAI-Monokrom.pdf`](docs/Presentasi-KarirAI-Monokrom.pdf)** <br/>📂 [`docs/e2e-live/`](docs/e2e-live/) | 15 slide presentasi monokrom ramah narator (+ Speaker Notes tiap slide) & 13 bukti screenshot E2E live (14/14 skenario Playwright lulus). |
+| **8. Slide Presentasi Monokrom & Bukti E2E Live** | 📊 **[`docs/Presentasi-KarirAI-Monokrom.pptx`](docs/Presentasi-KarirAI-Monokrom.pptx)** <br/>📄 **[`docs/Presentasi-KarirAI-Monokrom.pdf`](docs/Presentasi-KarirAI-Monokrom.pdf)** <br/>📂 [`docs/e2e-live/`](docs/e2e-live/) | 15 slide presentasi monokrom ramah narator (+ Speaker Notes tiap slide) & bukti screenshot E2E live Playwright. |
+| **9. Workbook Excel Algoritma AI Dinamis** | 📗 **[`docs/Perhitungan-Algoritma-KarirAI.xlsx`](docs/Perhitungan-Algoritma-KarirAI.xlsx)** <br/>🐍 [`scripts/generate_excel.py`](scripts/generate_excel.py) | **8 Sheet · 842 Rumus Excel Klasik Aktif** (`fullCalcOnLoad=1`, 0 makro VBA, 3 grafik otomatis) untuk simulasi ubah data dinamis (*What-If Analysis*) di depan dosen. |
+| **10. Diagram Microsoft Visio Analisa & Audit E2E** | 📐 **[`docs/Analisa-dan-Audit-E2E-KarirAI.vsdx`](docs/Analisa-dan-Audit-E2E-KarirAI.vsdx)** <br/>📘 **[`docs/AUDIT-DAN-ANALISA-E2E.md`](docs/AUDIT-DAN-ANALISA-E2E.md)** <br/>🖼️ [`docs/visio-preview/`](docs/visio-preview/) | **4 Halaman OpenXML Visio** (*Swimlane E2E*, *DFD Konteks & Level 1*, *ERD Cloud Firestore + RecommenderIndex*, & *Peta Audit Ablasi*). |
+
+---
+
+## Analisa & Audit Sistem End-to-End (Diagram Microsoft Visio)
+
+Berkas master **[`docs/Analisa-dan-Audit-E2E-KarirAI.vsdx`](docs/Analisa-dan-Audit-E2E-KarirAI.vsdx)** memuat 4 halaman pemodelan sistem & audit kualitas *end-to-end* (penjelasan rinci di **[`docs/AUDIT-DAN-ANALISA-E2E.md`](docs/AUDIT-DAN-ANALISA-E2E.md)**):
+
+| Halaman 1: Swimlane Alur E2E 5 Lapisan | Halaman 2: DFD Level 0 & Level 1 Pipeline AI |
+|---|---|
+| ![Swimlane E2E](docs/visio-preview/01_swimlane_alur_e2e.svg) | ![DFD Pipeline AI](docs/visio-preview/02_dfd_konteks_dan_level_1.svg) |
+
+| Halaman 3: ERD Cloud Firestore & `RecommenderIndex` | Halaman 4: Peta Audit Algoritma, Excel & Ablasi |
+|---|---|
+| ![ERD Firestore](docs/visio-preview/03_erd_dan_skema_firestore.svg) | ![Peta Audit Ablasi](docs/visio-preview/04_audit_algoritma_dan_ablasi.svg) |
 
 ---
 
@@ -78,11 +96,13 @@ Disusun selaras penuh dengan materi perkuliahan [`references/materi-dosen/AI_Sis
 
 1. Klik tautan unduh langsung terbaru: **[`karir-ai-windows-x86_64.zip`](https://github.com/farrelfaiziaulhaq/ai-rekomendasi-loker/releases/latest/download/karir-ai-windows-x86_64.zip)** (atau pilih manual di **[GitHub Releases Terbaru](https://github.com/farrelfaiziaulhaq/ai-rekomendasi-loker/releases/latest)**).
 2. Klik kanan file `.zip` -> **Extract All...**
-3. Klik dua kali **`start.bat`** → otomatis memilih Java >= 21, menyalakan **Firebase Auth (`:9098`) & Cloud Firestore Emulator (`:8088`, UI `:4040`)**, menyinkronkan 60 lowongan + 12 persona + 336 interaksi, dan langsung membuka **`http://127.0.0.1:3000`** di browser!
-   - **`start-offline.bat`**: mode cepat tanpa perlu Java/Firebase CLI (memakai mirror penyimpanan lokal).
+3. Klik dua kali **`start.bat`** → otomatis memilih Java >= 21, menyalakan **Firebase Auth (`:9098`) & Cloud Firestore Emulator (`:8088`, UI `:4040`)**, menyinkronkan utuh 60 lowongan + 12 persona + 336 interaksi, atau **otomatis beralih mulus tanpa galat ke *Dual-Engine Mirror Lokal Atomik*** bila laptop tanpa Java/Node/internet, lalu langsung membuka **`http://127.0.0.1:3000`** di browser!
+   - **`start-offline.bat`**: mode instan `< 1 detik` tanpa perlu Java/Firebase CLI (memakai mirror penyimpanan lokal atomik).
+   - **`demo-kontras-bima.bat`**: membuka langsung skenario kontras Persona Bima (`Systems Rust`, Gaji >= Rp 15 Jt) beserta tab **Hitungan AI** 4 desimal.
+   - **`demo-evaluasi-ai.bat`**: membuka langsung halaman **Evaluasi AI** (Diagram Alur E2E, Pengujian Ablasi 5 Metode & Simulasi Slide Dosen).
    - **`reset-data.bat`**: mereset seluruh data kembali ke kondisi awal dataset lalu menjalankan ulang aplikasi.
    - **`cek-evaluasi-ai.bat`**: mencetak studi kasus slide PDF dosen & tabel metrik evaluasi ilmiah AI di Command Prompt.
-   - **`docs/Presentasi-KarirAI-Monokrom.pptx` & `.pdf`**: slide presentasi monokrom 15 halaman sudah ikut dikemas di dalam folder hasil ekstrak.
+   - **`docs/` & `paper/`**: `Perhitungan-Algoritma-KarirAI.xlsx` (`842 rumus`), `Analisa-dan-Audit-E2E-KarirAI.vsdx` (`4 halaman Visio`), `Presentasi-KarirAI-Monokrom.pptx/.pdf`, dan `KARYA_ILMIAH_SISTEM_REKOMENDASI_LOKER.pdf/.docx` sudah ikut dikemas di dalam folder hasil ekstrak.
 
 ### Opsi B: Jalankan dari Source Code
 

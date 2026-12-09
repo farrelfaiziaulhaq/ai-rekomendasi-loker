@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+<defs>
+<linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#070913"/>
+<stop offset="100%" stop-color="#0D1326"/>
+</linearGradient>
+<marker id="arrow-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/>
+</marker>
+<marker id="arrow-gold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#F6C97A"/>
+</marker>
+<marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+</marker>
+</defs>
+<rect width="1600" height="1000" fill="url(#bg-grad)"/>
+<rect x="35" y="24" width="1530" height="78" rx="14" fill="#10172B" stroke="#4F46E5" stroke-width="1.6"/>
+<text x="58" y="57" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="20.5" font-weight="700">Diagram 3 · ERD Konseptual, Skema Dokumen Cloud Firestore &amp; Struktur Memori RecommenderIndex</text>
+<text x="58" y="83" fill="#A6B4CF" font-family="Consolas, IBM Plex Mono, monospace" font-size="12.5">Pemetaan relasi koleksi NoSQL Google Firebase (users, jobs, interactions, recommendation_logs) &amp; struktur indeks Rust</text>
+<text x="1542" y="58" text-anchor="end" fill="#F6C97A" font-family="Consolas, monospace" font-size="13" font-weight="700">KARIRAI · AUDIT E2E VISIO</text>
+<text x="1542" y="82" text-anchor="end" fill="#818CF8" font-family="Consolas, monospace" font-size="12">Halaman 3 / 4 · 03_ERD_dan_Skema_Firestore</text>
+<clipPath id="clip-b1"><rect x="49.0" y="139.0" width="457.0" height="367.0" rx="10"/></clipPath>
+<rect x="45.0" y="135.0" width="465.0" height="375.0" rx="12" fill="#131D36" stroke="#6366F1" stroke-width="1.6"/>
+<g clip-path="url(#clip-b1)">
+<text x="59.0" y="157.0" text-anchor="start" fill="#A5B4FC" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">FIRESTORE COLLECTION 1</text>
+<text x="59.0" y="175.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">Koleksi: users/{user_id} (12 Dokumen)</text>
+<text x="59.0" y="194.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">PK  id: String (USR-01 .. USR-12)</text>
+<text x="59.0" y="210.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">    name, email, role_headline, persona_tag</text>
+<text x="59.0" y="226.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">    experience_years: u32</text>
+<text x="59.0" y="242.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">    preferred_skills: Vec&lt;String&gt;</text>
+<text x="59.0" y="258.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">    preferred_categories: Vec&lt;String&gt;</text>
+<text x="59.0" y="274.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">EMB weights: { c1, c2, c3, c4 } (Sum = 1.0)</text>
+<text x="59.0" y="290.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">EMB constraints: { min_salary_idr_millions,</text>
+<text x="59.0" y="306.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">    max_required_experience_years, allowed_modes,</text>
+<text x="59.0" y="322.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">    min_role_clarity, min_technical_challenge }</text>
+<text x="59.0" y="338.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">AUTH Firebase Identity Toolkit (:9098)</text>
+</g>
+<clipPath id="clip-b2"><rect x="569.0" y="139.0" width="457.0" height="367.0" rx="10"/></clipPath>
+<rect x="565.0" y="135.0" width="465.0" height="375.0" rx="12" fill="#10262B" stroke="#34D399" stroke-width="1.6"/>
+<g clip-path="url(#clip-b2)">
+<text x="579.0" y="157.0" text-anchor="start" fill="#34D399" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">FIRESTORE COLLECTION 2 (BRIDGE M:N)</text>
+<text x="579.0" y="175.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">Koleksi: interactions/{int_id} (336 Dokumen)</text>
+<text x="579.0" y="194.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">PK  id: String (INT-0001 .. INT-0336 / LIVE)</text>
+<text x="579.0" y="210.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">FK  user_id -&gt; users/{id} (Relasi N : 1)</text>
+<text x="579.0" y="226.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">FK  job_id  -&gt; jobs/{id}  (Relasi N : 1)</text>
+<text x="579.0" y="242.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">    rating: f64 (Skala bintang 1.0 .. 5.0)</text>
+<text x="579.0" y="258.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">    action: 'viewed' | 'bookmarked' | 'applied'</text>
+<text x="579.0" y="274.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">    split:  'train' (252) | 'test' (84) | 'live'</text>
+<text x="579.0" y="290.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">EMB aspect_ratings: Option&lt;JobCriteria&gt;</text>
+<text x="579.0" y="306.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">--- Peran di Mesin AI ---</text>
+<text x="579.0" y="322.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• Train/Live &gt;= 3.8 -&gt; Ekspansi vektor Rocchio</text>
+<text x="579.0" y="338.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• Train/Live -&gt; Matriks Pearson CF | Test -&gt; Evaluasi</text>
+</g>
+<clipPath id="clip-b3"><rect x="1089.0" y="139.0" width="462.0" height="367.0" rx="10"/></clipPath>
+<rect x="1085.0" y="135.0" width="470.0" height="375.0" rx="12" fill="#131D36" stroke="#818CF8" stroke-width="1.6"/>
+<g clip-path="url(#clip-b3)">
+<text x="1099.0" y="157.0" text-anchor="start" fill="#A5B4FC" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">FIRESTORE COLLECTION 3</text>
+<text x="1099.0" y="175.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">Koleksi: jobs/{job_id} (60 Dokumen Riil)</text>
+<text x="1099.0" y="194.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">PK  id: String (JOB-001 .. JOB-060)</text>
+<text x="1099.0" y="210.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">    source_dataset &amp; source_job_id (LinkedIn/ATS)</text>
+<text x="1099.0" y="226.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">    title, company, category, level</text>
+<text x="1099.0" y="242.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">    min_experience_years: u32</text>
+<text x="1099.0" y="258.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">    work_mode: 'Remote' | 'Hybrid' | 'Onsite'</text>
+<text x="1099.0" y="274.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">    location: String, salary_idr_millions: f64</text>
+<text x="1099.0" y="290.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">    skills: Vec&lt;String&gt;, description: String</text>
+<text x="1099.0" y="306.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">EMB criteria: {</text>
+<text x="1099.0" y="322.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">      c1_role_clarity, c2_technical_challenge,</text>
+<text x="1099.0" y="338.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">      c3_compensation, c4_flexibility } (1.0..5.0)</text>
+</g>
+<clipPath id="clip-b4"><rect x="49.0" y="569.0" width="457.0" height="377.0" rx="10"/></clipPath>
+<rect x="45.0" y="565.0" width="465.0" height="385.0" rx="12" fill="#1B1A2E" stroke="#F6C97A" stroke-width="1.6"/>
+<g clip-path="url(#clip-b4)">
+<text x="59.0" y="587.0" text-anchor="start" fill="#F6C97A" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">AUDIT LOGS &amp; OFFLINE FAILOVER</text>
+<text x="59.0" y="605.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">Koleksi Audit &amp; Mirror Dual-Engine</text>
+<text x="59.0" y="624.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">1) recommendation_logs/REC-{user_id}:</text>
+<text x="59.0" y="640.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">   • mode, execution_time_micros, top_3_jobs</text>
+<text x="59.0" y="656.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">2) system_meta/catalog_info:</text>
+<text x="59.0" y="672.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">   • jobs_count=60, users=12, interactions=336</text>
+<text x="59.0" y="688.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">3) Mirror Lokal Atomik &amp; Seed Tersemat:</text>
+<text x="59.0" y="704.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">   • data/runtime_firestore_mirror.json (.tmp rename)</text>
+<text x="59.0" y="720.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">   • include_str! seed JSON di dalam binary Rust</text>
+<text x="59.0" y="736.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">   • Menjamin aplikasi 100% jalan meski tanpa Java,</text>
+<text x="59.0" y="752.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">     tanpa Node.js, maupun tanpa internet di kelas!</text>
+</g>
+<clipPath id="clip-b5"><rect x="569.0" y="569.0" width="982.0" height="377.0" rx="10"/></clipPath>
+<rect x="565.0" y="565.0" width="990.0" height="385.0" rx="12" fill="#0F172A" stroke="#3B82F6" stroke-width="1.6"/>
+<g clip-path="url(#clip-b5)">
+<text x="579.0" y="587.0" text-anchor="start" fill="#60A5FA" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">RUST SUB-MILLISECOND ENGINE (src/ai/index.rs &amp; src/firebase.rs)</text>
+<text x="579.0" y="605.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">Arsitektur In-Memory Rust: Arc&lt;RecommenderIndex&gt; + Arc&lt;EvaluationReport&gt;</text>
+<text x="579.0" y="624.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• OnceLock&lt;HashSet&lt;&amp;'static str&gt;&gt; STOPWORD_SET : Filter kata sambung ID+EN alokasi nol (0 heap alloc/query)</text>
+<text x="579.0" y="640.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• TfidfCorpus { doc_count: 60, idf: HashMap&lt;String, f64&gt; } : Smoothed IDF ln((1+N)/(1+df))+1</text>
+<text x="579.0" y="656.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• job_vectors &amp; job_norms : 60 sparse vector TF-IDF beserta norma L2 ||j|| yang sudah diprakomputasi saat startup</text>
+<text x="579.0" y="672.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• CollaborativeMatrix { ratings, user_means, sim_cache } : Cache O(1) kemiripan Pearson seluruh pasangan persona</text>
+<text x="579.0" y="688.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• RwLock&lt;Arc&lt;AppDatasetState&gt;&gt; : Pembacaan snapshot O(1) bebas kloning memori; rebuild atomik ~1,9 ms saat ada mutasi</text>
+<text x="579.0" y="704.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• Hasil Optimasi : Latensi inferensi rata-rata ~0,50 milidetik (~499 mikrodetik) per pengguna untuk seluruh katalog!</text>
+</g>
+<line x1="510.0" y1="275.0" x2="565.0" y2="275.0" stroke="#34D399" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+<rect x="513.5" y="257.0" width="48.0" height="17" rx="5" fill="#0B1021" stroke="#34D399" stroke-width="0.9"/>
+<text x="537.5" y="269.0" text-anchor="middle" fill="#E2E8F0" font-family="Consolas, monospace" font-size="10.2">1 : N</text>
+<line x1="1085.0" y1="275.0" x2="1030.0" y2="275.0" stroke="#34D399" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+<rect x="1033.5" y="257.0" width="48.0" height="17" rx="5" fill="#0B1021" stroke="#34D399" stroke-width="0.9"/>
+<text x="1057.5" y="269.0" text-anchor="middle" fill="#E2E8F0" font-family="Consolas, monospace" font-size="10.2">1 : N</text>
+<line x1="275.0" y1="510.0" x2="275.0" y2="565.0" stroke="#F6C97A" stroke-width="2" marker-end="url(#arrow-gold)"/>
+<rect x="234.5" y="519.5" width="81.0" height="17" rx="5" fill="#0B1021" stroke="#F6C97A" stroke-width="0.9"/>
+<text x="275.0" y="531.5" text-anchor="middle" fill="#E2E8F0" font-family="Consolas, monospace" font-size="10.2">log &amp; sync</text>
+<line x1="795.0" y1="510.0" x2="795.0" y2="565.0" stroke="#818CF8" stroke-width="2" marker-end="url(#arrow-indigo)"/>
+<rect x="747.8" y="519.5" width="94.4" height="17" rx="5" fill="#0B1021" stroke="#818CF8" stroke-width="0.9"/>
+<text x="795.0" y="531.5" text-anchor="middle" fill="#E2E8F0" font-family="Consolas, monospace" font-size="10.2">prakomputasi</text>
+<line x1="1320.0" y1="510.0" x2="1320.0" y2="565.0" stroke="#818CF8" stroke-width="2" marker-end="url(#arrow-indigo)"/>
+<rect x="1282.8" y="519.5" width="74.3" height="17" rx="5" fill="#0B1021" stroke="#818CF8" stroke-width="0.9"/>
+<text x="1320.0" y="531.5" text-anchor="middle" fill="#E2E8F0" font-family="Consolas, monospace" font-size="10.2">vektor L2</text>
+</svg>

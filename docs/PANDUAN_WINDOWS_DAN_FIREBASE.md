@@ -9,15 +9,19 @@ Karena mayoritas anggota kelompok menggunakan **Windows 10 / Windows 11**, proye
 Anda **tidak perlu** menginstal Rust, Visual Studio C++ Build Tools, Python, ataupun menunggu kompilasi kode:
 
 1. Buka halaman **[GitHub Releases Proyek Ini](https://github.com/farrelfaiziaulhaq/ai-rekomendasi-loker/releases/latest)**.
-2. Unduh file **`karir-ai-v1.0.0-windows-x86_64.zip`**.
+2. Unduh file **`karir-ai-windows-x86_64.zip`** *(selalu mengarah otomatis ke rilis terbaru `v1.5.0+`)*.
 3. Klik kanan file `.zip` tersebut → pilih **Extract All...**
 4. Buka folder hasil ekstrak, lalu **klik dua kali `start.bat`**:
-   - Server `karir-ai.exe` langsung menyala dalam `< 1 detik`!
+   - Bila Java >= 21 & Firebase CLI tersedia, sistem otomatis menyalakan Firebase Auth (`:9098`), Cloud Firestore (`:8088`), dan Emulator UI (`:4040`).
+   - Bila laptop tidak memiliki Java / Node.js / internet (misal di ruang kelas *offline*), sistem **otomatis beralih mulus ke Dual-Engine Mirror Lokal Atomik** dalam `< 1 detik` tanpa error!
    - Browser otomatis membuka **`http://127.0.0.1:3000`**.
 5. File peluncur tambahan di dalam paket ZIP Windows:
-   - **`start.bat`** : Mode instan siap pakai (data tersimpan otomatis di `data/runtime_firestore_mirror.json`, berjalan 100% lancar bahkan saat di ruang kelas tanpa internet!).
-   - **`start-firebase-emulator.bat`** : Menyalakan Firebase Auth (`:9098`), Cloud Firestore (`:8088`), dan Dashboard Firebase Emulator UI (`http://127.0.0.1:4040`) lalu menyinkronkan seluruh data secara otomatis.
-   - **`cek-evaluasi-ai.bat`** : Menampilkan hasil pembuktian studi kasus PDF dosen & tabel metrik ilmiah `Precision@3`, `Precision@5`, `Recall@5`, `F1@5`, dan `NDCG@5` langsung di jendela Command Prompt.
+   - **`start-offline.bat`** : Mode instan `< 1 detik` (data tersimpan atomik di `data/runtime_firestore_mirror.json`, berjalan 100% lancar tanpa internet).
+   - **`demo-kontras-bima.bat`** : Membuka langsung skenario kontras Persona Bima (`Systems Rust`) + tab **Hitungan AI** 4 desimal.
+   - **`demo-evaluasi-ai.bat`** : Membuka langsung menu **Evaluasi AI** (Diagram Alur E2E, Ablasi 5 Metode & Simulasi Slide Dosen).
+   - **`start-firebase-emulator.bat`** : Menyalakan eksplisit Firebase Auth (`:9098`), Cloud Firestore (`:8088`), dan Dashboard UI (`http://127.0.0.1:4040`).
+   - **`cek-evaluasi-ai.bat`** : Menampilkan pembuktian studi kasus PDF dosen & tabel metrik ilmiah `Precision@3`, `Precision@5`, `Recall@5`, `F1@5`, dan `NDCG@5` di Command Prompt.
+   - **`docs/` & `paper/`** : `Perhitungan-Algoritma-KarirAI.xlsx` (`842 rumus`), `Analisa-dan-Audit-E2E-KarirAI.vsdx` (`4 halaman Visio`), `Presentasi-KarirAI-Monokrom.pptx/.pdf`, serta `KARYA_ILMIAH_*.pdf/.docx` sudah ikut dikemas lengkap!
 
 ---
 
@@ -51,7 +55,7 @@ Secara bawaan, aplikasi mendukung **3 mode basis data otomatis** (`src/firebase.
 3. **Google Firebase Cloud Production**:
    - Buat proyek gratis di https://console.firebase.google.com dan aktifkan **Cloud Firestore** + **Authentication (Email/Password)**.
    - Salin `.env.example` menjadi `.env`, lalu isi `FIREBASE_PROJECT_ID` dan `FIREBASE_API_KEY` dari Firebase Console Anda.
-   - Jalankan ulang `karir-ai` dan klik tombol **Sinkronkan Koleksi ke Cloud Firestore Sekarang** pada Tab 5 aplikasi.
+   - Jalankan ulang `karir-ai` dan klik tombol **Sinkronkan Firestore** pada menu **Evaluasi AI** aplikasi.
 
 ---
 

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+<defs>
+<linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#070913"/>
+<stop offset="100%" stop-color="#0D1326"/>
+</linearGradient>
+<marker id="arrow-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/>
+</marker>
+<marker id="arrow-gold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#F6C97A"/>
+</marker>
+<marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+</marker>
+</defs>
+<rect width="1600" height="1000" fill="url(#bg-grad)"/>
+<rect x="35" y="24" width="1530" height="78" rx="14" fill="#10172B" stroke="#4F46E5" stroke-width="1.6"/>
+<text x="58" y="57" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="20.5" font-weight="700">Diagram 4 · Peta Audit Kualitas End-to-End, Kepatuhan Materi AI &amp; Pembuktian Ablasi Ilmiah</text>
+<text x="58" y="83" fill="#A6B4CF" font-family="Consolas, IBM Plex Mono, monospace" font-size="12.5">Matriks verifikasi rumus White-Box, penanganan Cold-Start, bukti Excel dinamis 842 rumus, &amp; pengujian E2E Playwright</text>
+<text x="1542" y="58" text-anchor="end" fill="#F6C97A" font-family="Consolas, monospace" font-size="13" font-weight="700">KARIRAI · AUDIT E2E VISIO</text>
+<text x="1542" y="82" text-anchor="end" fill="#818CF8" font-family="Consolas, monospace" font-size="12">Halaman 4 / 4 · 04_Audit_Algoritma_dan_Ablasi</text>
+<clipPath id="clip-b1"><rect x="44.0" y="139.0" width="482.0" height="382.0" rx="10"/></clipPath>
+<rect x="40.0" y="135.0" width="490.0" height="390.0" rx="12" fill="#131D36" stroke="#6366F1" stroke-width="1.6"/>
+<g clip-path="url(#clip-b1)">
+<text x="54.0" y="157.0" text-anchor="start" fill="#6366F1" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">AUDIT KURIKULUM AI</text>
+<text x="54.0" y="175.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">1. Audit Kesesuaian Materi Kuliah (Slide 01-18)</text>
+<text x="54.0" y="194.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• Slide 02 &amp; 12-13 (Kontras Dina vs Bima):</text>
+<text x="54.0" y="210.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">  Rata-rata sama 4,0 -&gt; Dina 4,4 vs 3,6 (Pilih A);</text>
+<text x="54.0" y="226.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">  Bima 3,6 vs 4,4 (Pilih B) -&gt; Lulus unit test Rust!</text>
+<text x="54.0" y="242.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• Slide 05 (Content-Based): TF-IDF + Cosine + Rocchio</text>
+<text x="54.0" y="258.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• Slide 06 (Collaborative): Mean-Centered Pearson</text>
+<text x="54.0" y="274.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• Slide 08 (Hybrid): 0.40*CB + 0.25*CF + 0.35*MC</text>
+<text x="54.0" y="290.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• Slide 14 &amp; 16-17 (Hard Filter Sebelum Memilih):</text>
+<text x="54.0" y="306.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">  Lowongan A (3,0 &lt; 4,0) otomatis gugur -&gt; Pilih B!</text>
+<text x="54.0" y="322.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• Slide 15 (Evaluasi): Precision@3, P@5, NDCG@5</text>
+</g>
+<clipPath id="clip-b2"><rect x="559.0" y="139.0" width="482.0" height="382.0" rx="10"/></clipPath>
+<rect x="555.0" y="135.0" width="490.0" height="390.0" rx="12" fill="#10262B" stroke="#34D399" stroke-width="1.6"/>
+<g clip-path="url(#clip-b2)">
+<text x="569.0" y="157.0" text-anchor="start" fill="#34D399" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">RELIABILITY &amp; ZERO-BUG</text>
+<text x="569.0" y="175.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">2. Audit Ketahanan Arsitektur &amp; Anti-Bug</text>
+<text x="569.0" y="194.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• Cold-Start Protection (src/ai/hybrid.rs):</text>
+<text x="569.0" y="210.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">  Saat sinyal CF kosong, bobot Beta (0.25) otomatis</text>
+<text x="569.0" y="226.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">  diredistribusi ke Alpha (0.5333) &amp; Gamma (0.4667).</text>
+<text x="569.0" y="242.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• Self-Contained Binary (include_str!):</text>
+<text x="569.0" y="258.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">  Dataset seed &amp; aset UI tersemat langsung di binary;</text>
+<text x="569.0" y="274.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">  anti-panic walau dijalankan dari direktori mana pun.</text>
+<text x="569.0" y="290.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• Dual-Engine Auto-Failover (run.ps1 + firebase.rs):</text>
+<text x="569.0" y="306.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">  JVM hemat memori (-Xmx160m SerialGC) &amp; fallback</text>
+<text x="569.0" y="322.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">  otomatis ke mirror lokal jika Java/Node tidak ada.</text>
+</g>
+<clipPath id="clip-b3"><rect x="1074.0" y="139.0" width="482.0" height="382.0" rx="10"/></clipPath>
+<rect x="1070.0" y="135.0" width="490.0" height="390.0" rx="12" fill="#231F17" stroke="#F6C97A" stroke-width="1.6"/>
+<g clip-path="url(#clip-b3)">
+<text x="1084.0" y="157.0" text-anchor="start" fill="#F6C97A" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">BUKTI EKSPERIMEN ILMIAH</text>
+<text x="1084.0" y="175.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">3. Bukti Kuantitatif Pengujian Ablasi (5 Metode)</text>
+<text x="1084.0" y="194.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">Dataset: 60 Loker, 12 Persona, 252 Train / 84 Test</text>
+<text x="1084.0" y="210.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">1) Content-Based   : P@3 47,22% | NDCG 64,53% | CSR 43%</text>
+<text x="1084.0" y="226.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">2) Collaborative   : P@3 33,33% | NDCG 38,87% | CSR 43%</text>
+<text x="1084.0" y="242.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">3) Hybrid Klasik   : P@3 63,89% | NDCG 70,65% | CSR 50%</text>
+<text x="1084.0" y="258.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">4) HMC Tanpa Filter: P@3 63,89% | NDCG 72,70% | CSR 53%</text>
+<text x="1084.0" y="274.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">5) USULAN HMC-CF   : P@3 76,39% | NDCG 95,01% | CSR 100%</text>
+<text x="1084.0" y="290.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">--------------------------------------------------</text>
+<text x="1084.0" y="306.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• Peningkatan P@3  : +29,17 poin % di atas CB murni</text>
+<text x="1084.0" y="322.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• Kepatuhan Syarat : 100,0% dalam ~0,50 ms/query!</text>
+</g>
+<clipPath id="clip-b4"><rect x="44.0" y="564.0" width="737.0" height="387.0" rx="10"/></clipPath>
+<rect x="40.0" y="560.0" width="745.0" height="395.0" rx="12" fill="#162038" stroke="#3B82F6" stroke-width="1.6"/>
+<g clip-path="url(#clip-b4)">
+<text x="54.0" y="582.0" text-anchor="start" fill="#3B82F6" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">WHITE-BOX EXPLAINABILITY</text>
+<text x="54.0" y="600.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">4. Audit Transparansi White-Box &amp; Workbook Excel Dinamis</text>
+<text x="54.0" y="619.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• Tab 'Hitungan AI' pada setiap lowongan di Web UI menampilkan langsung:</text>
+<text x="54.0" y="635.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">  1) Rumus Cosine(u,j) = dot / (||u||*||j||) &amp; tabel kontribusi token TF-IDF</text>
+<text x="54.0" y="651.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">  2) Daftar tetangga Pearson terdekat, jumlah item irisan, &amp; prediksi rating</text>
+<text x="54.0" y="667.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">  3) Jejak perkalian 4 bobot aspek multikriteria &amp; rumus penggabungan S_Final</text>
+<text x="54.0" y="683.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">  4) Laci transparan lowongan yang gugur syarat wajib beserta alasan pelanggaran</text>
+<text x="54.0" y="699.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• Workbook docs/Perhitungan-Algoritma-KarirAI.xlsx (8 Sheet, 842 Rumus Aktif):</text>
+<text x="54.0" y="715.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">  Seluruh algoritma dapat diubah-ubah datanya secara live di Excel/WPS/Sheets</text>
+<text x="54.0" y="731.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">  dan menghasilkan ranking serta metrik yang konsisten dengan engine Rust!</text>
+</g>
+<clipPath id="clip-b5"><rect x="819.0" y="564.0" width="737.0" height="387.0" rx="10"/></clipPath>
+<rect x="815.0" y="560.0" width="745.0" height="395.0" rx="12" fill="#1B1A2E" stroke="#A5B4FC" stroke-width="1.6"/>
+<g clip-path="url(#clip-b5)">
+<text x="829.0" y="582.0" text-anchor="start" fill="#A5B4FC" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">KELENGKAPAN PAKET UAS</text>
+<text x="829.0" y="600.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">5. Daftar Artefak Lengkap Siap Sidang &amp; Rilis 1-Klik</text>
+<text x="829.0" y="619.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• Aplikasi &amp; Peluncur 1-Klik : run.bat, start-offline.bat, demo-*.bat, karir-ai.exe</text>
+<text x="829.0" y="635.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• Diagram Visio E2E (.vsdx)  : docs/Analisa-dan-Audit-E2E-KarirAI.vsdx (+ 4 SVG)</text>
+<text x="829.0" y="651.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• Excel Algoritma Dinamis    : docs/Perhitungan-Algoritma-KarirAI.xlsx (842 rumus)</text>
+<text x="829.0" y="667.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• Slide Presentasi (15 Hlm)  : docs/Presentasi-KarirAI-Monokrom.pptx &amp; .pdf</text>
+<text x="829.0" y="683.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• Karya Ilmiah &amp; 15 Jurnal   : paper/KARYA_ILMIAH_*.pdf/.docx + references/journals/</text>
+<text x="829.0" y="699.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• Verifikasi Otomatis        : Unit test Cargo + Audit E2E Chromium Playwright</text>
+<text x="829.0" y="715.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">  (Desktop 1440px &amp; Mobile 390px/375px, Dark &amp; Light Mode, 0 Console/HTTP Error)</text>
+<text x="829.0" y="731.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">• CI/CD Multi-Platform       : GitHub Actions Linux + Windows + Paket ZIP Release</text>
+</g>
+<line x1="530.0" y1="325.0" x2="555.0" y2="325.0" stroke="#818CF8" stroke-width="2" marker-end="url(#arrow-indigo)"/>
+<line x1="1045.0" y1="325.0" x2="1070.0" y2="325.0" stroke="#34D399" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+<line x1="410.0" y1="525.0" x2="410.0" y2="560.0" stroke="#818CF8" stroke-width="2" marker-end="url(#arrow-indigo)"/>
+<rect x="362.8" y="524.5" width="94.4" height="17" rx="5" fill="#0B1021" stroke="#818CF8" stroke-width="0.9"/>
+<text x="410.0" y="536.5" text-anchor="middle" fill="#E2E8F0" font-family="Consolas, monospace" font-size="10.2">diverifikasi</text>
+<line x1="785.0" y1="755.0" x2="815.0" y2="755.0" stroke="#F6C97A" stroke-width="2" marker-end="url(#arrow-gold)"/>
+<rect x="769.5" y="737.0" width="60.9" height="17" rx="5" fill="#0B1021" stroke="#F6C97A" stroke-width="0.9"/>
+<text x="800.0" y="749.0" text-anchor="middle" fill="#E2E8F0" font-family="Consolas, monospace" font-size="10.2">dikemas</text>
+</svg>

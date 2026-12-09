@@ -9,6 +9,8 @@ const state = {
   selectedJobId: null,
   detailTab: "overview",
   lastTriggerEl: null,
+  emulatorUiUrl: null,
+  activePreset: "dina",
 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -97,16 +99,24 @@ function initNavigation() {
 
 // ---------------- BOBOT & SYARAT ----------------
 function readWeights() {
-  const w1 = Number($("#rng-w1").value);
-  const w2 = Number($("#rng-w2").value);
-  const w3 = Number($("#rng-w3").value);
-  const w4 = Number($("#rng-w4").value);
-  const sum = Math.max(w1 + w2 + w3 + w4, 1);
+  const w1 = Math.max(0, Number($("#rng-w1").value) || 0);
+  const w2 = Math.max(0, Number($("#rng-w2").value) || 0);
+  const w3 = Math.max(0, Number($("#rng-w3").value) || 0);
+  const w4 = Math.max(0, Number($("#rng-w4").value) || 0);
+  const rawSum = w1 + w2 + w3 + w4;
+  if (rawSum <= 0) {
+    return {
+      c1_role_clarity: 0.25,
+      c2_technical_challenge: 0.25,
+      c3_compensation: 0.25,
+      c4_flexibility: 0.25,
+    };
+  }
   return {
-    c1_role_clarity: w1 / sum,
-    c2_technical_challenge: w2 / sum,
-    c3_compensation: w3 / sum,
-    c4_flexibility: w4 / sum,
+    c1_role_clarity: w1 / rawSum,
+    c2_technical_challenge: w2 / rawSum,
+    c3_compensation: w3 / rawSum,
+    c4_flexibility: w4 / rawSum,
   };
 }
 
@@ -135,12 +145,17 @@ function readConstraints() {
   const user = state.users.find((u) => u.id === state.activeUserId);
   let allowedModes = user?.constraints?.allowed_work_modes || ["Remote", "Hybrid", "Onsite"];
   if (state.quickMode !== "all") allowedModes = [state.quickMode];
+  const minSalary = Math.max(0, Math.min(200, Number($("#inp-min-salary").value) || 0));
+  const rawExp = Number($("#inp-max-exp").value);
+  const maxExp = Number.isFinite(rawExp) ? Math.max(0, Math.min(30, Math.round(rawExp))) : 0;
+  const minC1 = Math.max(0, Math.min(5, Number($("#inp-min-c1").value) || 0));
+  const minC2 = Math.max(0, Math.min(5, Number($("#inp-min-c2").value) || 0));
   return {
-    min_salary_idr_millions: Number($("#inp-min-salary").value) || 0,
-    max_required_experience_years: Number($("#inp-max-exp").value) || 0,
+    min_salary_idr_millions: minSalary,
+    max_required_experience_years: maxExp,
     allowed_work_modes: allowedModes,
-    min_role_clarity: Number($("#inp-min-c1").value) || 0,
-    min_technical_challenge: Number($("#inp-min-c2").value) || 0,
+    min_role_clarity: minC1,
+    min_technical_challenge: minC2,
   };
 }
 
@@ -150,9 +165,9 @@ function updateFilterSummaryText() {
     $("#active-filter-summary").textContent = "Filter syarat wajib nonaktif";
     return;
   }
-  const sal = Number($("#inp-min-salary").value) || 0;
-  const exp = Number($("#inp-max-exp").value) || 0;
-  $("#active-filter-summary").textContent = `Min Rp ${sal} Jt, maks ${exp} thn`;
+  const cons = readConstraints();
+  $("#active-filter-summary").textContent =
+    `Min Rp ${cons.min_salary_idr_millions} Jt, maks ${cons.max_required_experience_years} thn`;
 }
 
 function syncQuickMode(mode) {
@@ -709,15 +724,32 @@ async function loadLecturerSimulation() {
 async function loadFirebaseStatus() {
   const res = await fetch("/api/firebase/status");
   const st = await res.json();
+  state.emulatorUiUrl = st.emulator_ui_url || null;
+
   const fs = $("#footer-fb-status");
-  fs.textContent = st.connected ? `Firebase aktif (${st.project_id})` : "Penyimpanan lokal aktif";
-  fs.classList.toggle("connected", st.connected);
+  fs.textContent = st.connected
+    ? `Dual-Engine Firebase aktif (${st.project_id})`
+    : "Dual-Engine Mirror Lokal aktif (Siap Offline)";
+  fs.classList.toggle("connected", true);
+
+  const emuBtn = $("#lnk-emulator-ui");
+  if (emuBtn) {
+    if (state.emulatorUiUrl) {
+      emuBtn.href = `${state.emulatorUiUrl}/firestore`;
+      emuBtn.textContent = "Buka Emulator UI (:4040)";
+      emuBtn.classList.remove("btn-muted");
+    } else {
+      emuBtn.href = "#mirror-lokal";
+      emuBtn.textContent = "Mode Mirror Lokal Aktif";
+      emuBtn.classList.add("btn-muted");
+    }
+  }
 
   $("#firebase-info-grid").innerHTML = `
     <div class="kv-cell"><span>Mode basis data</span><strong>${esc(st.mode)}</strong></div>
     <div class="kv-cell"><span>Project ID</span><strong><code>${esc(st.project_id)}</code></strong></div>
-    <div class="kv-cell"><span>Endpoint Firestore</span><strong><code>${esc(st.firestore_endpoint)}</code></strong></div>
-    <div class="kv-cell"><span>Koleksi tersinkron</span><strong>${st.synced_jobs} lowongan, ${st.synced_users} pengguna, ${st.synced_interactions} interaksi</strong></div>
+    <div class="kv-cell"><span>Endpoint penyimpanan</span><strong><code>${esc(st.firestore_endpoint)}</code></strong></div>
+    <div class="kv-cell"><span>Koleksi tersinkron utuh</span><strong>${st.synced_jobs} lowongan, ${st.synced_users} pengguna, ${st.synced_interactions} interaksi</strong></div>
   `;
 }
 
@@ -880,10 +912,76 @@ async function bootstrap() {
     const res = await fetch("/api/firebase/sync", { method: "POST" });
     if (res.ok) {
       await loadFirebaseStatus();
-      showToast("Koleksi disinkronkan ke Cloud Firestore.");
+      showToast("Seluruh 60 loker, 12 user, & 336 interaksi tersinkron ke Firestore.");
     } else {
-      showToast("Firebase Emulator (:8088) belum aktif.");
+      showToast("Berjalan pada Mirror Lokal Atomik (Emulator :8088 tidak dinyalakan).");
     }
+  });
+
+  const emuLink = $("#lnk-emulator-ui");
+  if (emuLink) {
+    emuLink.addEventListener("click", (e) => {
+      if (!state.emulatorUiUrl) {
+        e.preventDefault();
+        showToast("Mirror Lokal aktif. Jalankan run.bat (dengan Java 21 + Firebase CLI) untuk UI :4040.");
+      }
+    });
+  }
+
+  async function applyDemoPreset(preset) {
+    state.activePreset = preset;
+    $$("[data-demo-preset]").forEach((btn) => {
+      btn.classList.toggle("active", btn.getAttribute("data-demo-preset") === preset);
+    });
+
+    if (preset === "lab") {
+      switchView("view-lab");
+      return;
+    }
+
+    switchView("view-jobs");
+    $("#inp-query").value = "";
+    $("#sel-category").value = "";
+    $("#select-mode").value = "hybrid_multicriteria";
+    $("#chk-constraints").checked = true;
+
+    const targetUid = preset === "bima" ? "USR-02" : "USR-01";
+    const targetUser = state.users.find((u) => u.id === targetUid) || state.users[0];
+    if (targetUser) {
+      state.activeUserId = targetUser.id;
+      $("#select-user").value = targetUser.id;
+      state.selectedJobId = null;
+      populateUserControls(targetUser);
+    }
+
+    state.detailTab = "overview";
+    await fetchRecommendations();
+    if (preset === "bima" || preset === "filter") {
+      state.detailTab = "math";
+      const firstRec = state.lastResponse?.recommendations?.[0] || null;
+      if (firstRec) renderDetailPane(firstRec);
+    }
+
+    if (preset === "filter") {
+      const prefsDrawer = $("#prefs-drawer");
+      if (prefsDrawer.classList.contains("hidden")) {
+        prefsDrawer.classList.remove("hidden");
+        $("#btn-toggle-prefs").setAttribute("aria-expanded", "true");
+      }
+      const fDrawer = $("#filtered-drawer");
+      if (fDrawer && !fDrawer.classList.contains("hidden")) {
+        fDrawer.open = true;
+      }
+      showToast("Menampilkan bukti Hard Filter (Slide 14) & Hitungan AI 4 desimal.");
+    } else if (preset === "bima") {
+      showToast("Kontras Bima Pratama: Systems Rust, Gaji >= Rp 15 Jt + tab Hitungan AI.");
+    } else if (preset === "dina") {
+      showToast("Persona Dina Rahmawati: Fresh Graduate, prioritas Kejelasan & Mentorship.");
+    }
+  }
+
+  $$("[data-demo-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => applyDemoPreset(btn.getAttribute("data-demo-preset")));
   });
 
   $("#sim-w-clarity").addEventListener("input", loadLecturerSimulation);
@@ -891,6 +989,17 @@ async function bootstrap() {
   $("#inp-catalog-search").addEventListener("input", renderCatalogTable);
 
   await Promise.all([loadFirebaseStatus(), fetchRecommendations(), loadEvaluation()]);
+
+  const params = new URLSearchParams(window.location.search);
+  const urlView = params.get("view");
+  const urlPreset = params.get("preset");
+  if (urlPreset && ["dina", "bima", "filter", "lab"].includes(urlPreset)) {
+    await applyDemoPreset(urlPreset);
+  } else if (urlView === "lab") {
+    await applyDemoPreset("lab");
+  } else if (urlView === "activity") {
+    switchView("view-activity");
+  }
 }
 
 document.addEventListener("DOMContentLoaded", bootstrap);

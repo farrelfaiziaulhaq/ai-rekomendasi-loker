@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+<defs>
+<linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#070913"/>
+<stop offset="100%" stop-color="#0D1326"/>
+</linearGradient>
+<marker id="arrow-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#818CF8"/>
+</marker>
+<marker id="arrow-gold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#F6C97A"/>
+</marker>
+<marker id="arrow-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+</marker>
+</defs>
+<rect width="1600" height="1000" fill="url(#bg-grad)"/>
+<rect x="35" y="24" width="1530" height="78" rx="14" fill="#10172B" stroke="#4F46E5" stroke-width="1.6"/>
+<text x="58" y="57" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="20.5" font-weight="700">Diagram 1 · Cross-Functional Swimlane End-to-End (Alur KarirAI Hybrid Recommender)</text>
+<text x="58" y="83" fill="#A6B4CF" font-family="Consolas, IBM Plex Mono, monospace" font-size="12.5">Alur pencari kerja, UI Master-Detail (:3000), REST API Axum, Pipeline HMC-CF Rust (~0,50 ms), &amp; Dual-Engine Firebase</text>
+<text x="1542" y="58" text-anchor="end" fill="#F6C97A" font-family="Consolas, monospace" font-size="13" font-weight="700">KARIRAI · AUDIT E2E VISIO</text>
+<text x="1542" y="82" text-anchor="end" fill="#818CF8" font-family="Consolas, monospace" font-size="12">Halaman 1 / 4 · 01_Swimlane_Alur_E2E</text>
+<clipPath id="clip-b1"><rect x="39.0" y="126.0" width="247.0" height="146.0" rx="10"/></clipPath>
+<rect x="35.0" y="122.0" width="255.0" height="154.0" rx="12" fill="#0D1528" stroke="#3B82F6" stroke-width="1.6"/>
+<g clip-path="url(#clip-b1)">
+<text x="49.0" y="144.0" text-anchor="start" fill="#3B82F6" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">LANE 1 · PENGGUNA</text>
+<text x="49.0" y="162.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">Pencari Kerja / Dosen</text>
+<text x="49.0" y="181.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">12 Persona (Dina, Bima,</text>
+<text x="49.0" y="197.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">Citra, Arif, Raka, dst.)</text>
+</g>
+<clipPath id="clip-b2"><rect x="302.0" y="126.0" width="1259.0" height="146.0" rx="10"/></clipPath>
+<rect x="298.0" y="122.0" width="1267.0" height="154.0" rx="12" fill="#090D1C" stroke="#1E293B" stroke-width="1.6" stroke-dasharray="6 4"/>
+<g clip-path="url(#clip-b2)">
+</g>
+<clipPath id="clip-b3"><rect x="39.0" y="292.0" width="247.0" height="146.0" rx="10"/></clipPath>
+<rect x="35.0" y="288.0" width="255.0" height="154.0" rx="12" fill="#0F172A" stroke="#6366F1" stroke-width="1.6"/>
+<g clip-path="url(#clip-b3)">
+<text x="49.0" y="310.0" text-anchor="start" fill="#6366F1" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">LANE 2 · WEB CLIENT</text>
+<text x="49.0" y="328.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">Portal Master-Detail</text>
+<text x="49.0" y="347.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">static/index.html &amp; app.js</text>
+<text x="49.0" y="363.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">3 View + Inspector Rumus</text>
+</g>
+<clipPath id="clip-b4"><rect x="302.0" y="292.0" width="1259.0" height="146.0" rx="10"/></clipPath>
+<rect x="298.0" y="288.0" width="1267.0" height="154.0" rx="12" fill="#090D1C" stroke="#1E293B" stroke-width="1.6" stroke-dasharray="6 4"/>
+<g clip-path="url(#clip-b4)">
+</g>
+<clipPath id="clip-b5"><rect x="39.0" y="458.0" width="247.0" height="146.0" rx="10"/></clipPath>
+<rect x="35.0" y="454.0" width="255.0" height="154.0" rx="12" fill="#111827" stroke="#818CF8" stroke-width="1.6"/>
+<g clip-path="url(#clip-b5)">
+<text x="49.0" y="476.0" text-anchor="start" fill="#818CF8" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">LANE 3 · RUST SERVER</text>
+<text x="49.0" y="494.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">Axum API + Index</text>
+<text x="49.0" y="513.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">src/api.rs &amp; index.rs</text>
+<text x="49.0" y="529.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">Zero-Clone Arc Snapshot</text>
+</g>
+<clipPath id="clip-b6"><rect x="302.0" y="458.0" width="1259.0" height="146.0" rx="10"/></clipPath>
+<rect x="298.0" y="454.0" width="1267.0" height="154.0" rx="12" fill="#090D1C" stroke="#1E293B" stroke-width="1.6" stroke-dasharray="6 4"/>
+<g clip-path="url(#clip-b6)">
+</g>
+<clipPath id="clip-b7"><rect x="39.0" y="624.0" width="247.0" height="146.0" rx="10"/></clipPath>
+<rect x="35.0" y="620.0" width="255.0" height="154.0" rx="12" fill="#131B2E" stroke="#F6C97A" stroke-width="1.6"/>
+<g clip-path="url(#clip-b7)">
+<text x="49.0" y="642.0" text-anchor="start" fill="#F6C97A" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">LANE 4 · ENGINE AI</text>
+<text x="49.0" y="660.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">Pipeline HMC-CF</text>
+<text x="49.0" y="679.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">TF-IDF + Pearson + MCRS</text>
+<text x="49.0" y="695.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">+ Hard Constraint Gate</text>
+</g>
+<clipPath id="clip-b8"><rect x="302.0" y="624.0" width="1259.0" height="146.0" rx="10"/></clipPath>
+<rect x="298.0" y="620.0" width="1267.0" height="154.0" rx="12" fill="#090D1C" stroke="#1E293B" stroke-width="1.6" stroke-dasharray="6 4"/>
+<g clip-path="url(#clip-b8)">
+</g>
+<clipPath id="clip-b9"><rect x="39.0" y="790.0" width="247.0" height="170.0" rx="10"/></clipPath>
+<rect x="35.0" y="786.0" width="255.0" height="178.0" rx="12" fill="#0E1A2B" stroke="#34D399" stroke-width="1.6"/>
+<g clip-path="url(#clip-b9)">
+<text x="49.0" y="808.0" text-anchor="start" fill="#34D399" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">LANE 5 · BASIS DATA</text>
+<text x="49.0" y="826.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">Dual-Engine Storage</text>
+<text x="49.0" y="845.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">Firestore (:8088) + Auth</text>
+<text x="49.0" y="861.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">+ Mirror Lokal Atomik</text>
+</g>
+<clipPath id="clip-b10"><rect x="302.0" y="790.0" width="1259.0" height="170.0" rx="10"/></clipPath>
+<rect x="298.0" y="786.0" width="1267.0" height="178.0" rx="12" fill="#090D1C" stroke="#1E293B" stroke-width="1.6" stroke-dasharray="6 4"/>
+<g clip-path="url(#clip-b10)">
+</g>
+<clipPath id="clip-b11"><rect x="319.0" y="136.0" width="222.0" height="124.0" rx="10"/></clipPath>
+<rect x="315.0" y="132.0" width="230.0" height="132.0" rx="12" fill="#162038" stroke="#3B82F6" stroke-width="1.6"/>
+<g clip-path="url(#clip-b11)">
+<text x="329.0" y="154.0" text-anchor="start" fill="#A5B4FC" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">INPUT USER</text>
+<text x="329.0" y="172.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">1. Pilih Persona &amp; Bobot</text>
+<text x="329.0" y="191.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">Pilih Dina/Bima atau geser</text>
+<text x="329.0" y="207.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">4 slider aspek &amp; syarat</text>
+</g>
+<clipPath id="clip-b12"><rect x="319.0" y="302.0" width="222.0" height="124.0" rx="10"/></clipPath>
+<rect x="315.0" y="298.0" width="230.0" height="132.0" rx="12" fill="#17213A" stroke="#6366F1" stroke-width="1.6"/>
+<g clip-path="url(#clip-b12)">
+<text x="329.0" y="320.0" text-anchor="start" fill="#A5B4FC" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">FETCH JSON</text>
+<text x="329.0" y="338.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">2. Request Rekomendasi</text>
+<text x="329.0" y="357.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">POST /api/recommend</text>
+<text x="329.0" y="373.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">Kirim bobot &amp; hard filter</text>
+</g>
+<clipPath id="clip-b13"><rect x="319.0" y="468.0" width="222.0" height="124.0" rx="10"/></clipPath>
+<rect x="315.0" y="464.0" width="230.0" height="132.0" rx="12" fill="#1A2440" stroke="#818CF8" stroke-width="1.6"/>
+<g clip-path="url(#clip-b13)">
+<text x="329.0" y="486.0" text-anchor="start" fill="#A5B4FC" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">AXUM HANDLER</text>
+<text x="329.0" y="504.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">3. Baca Snapshot O(1)</text>
+<text x="329.0" y="523.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">store.snapshot() + index()</text>
+<text x="329.0" y="539.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">Tanpa re-tokenisasi teks</text>
+</g>
+<clipPath id="clip-b14"><rect x="319.0" y="802.0" width="222.0" height="144.0" rx="10"/></clipPath>
+<rect x="315.0" y="798.0" width="230.0" height="152.0" rx="12" fill="#10262B" stroke="#34D399" stroke-width="1.6"/>
+<g clip-path="url(#clip-b14)">
+<text x="329.0" y="820.0" text-anchor="start" fill="#34D399" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">BOOT SEED</text>
+<text x="329.0" y="838.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">4. Seed &amp; Sync Awal</text>
+<text x="329.0" y="857.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">60 Loker + 12 User + 336</text>
+<text x="329.0" y="873.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">Interaksi siap di memori</text>
+</g>
+<clipPath id="clip-b15"><rect x="579.0" y="634.0" width="227.0" height="124.0" rx="10"/></clipPath>
+<rect x="575.0" y="630.0" width="235.0" height="132.0" rx="12" fill="#231F17" stroke="#F6C97A" stroke-width="1.6"/>
+<g clip-path="url(#clip-b15)">
+<text x="589.0" y="652.0" text-anchor="start" fill="#F6C97A" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">MULTI-SCORING</text>
+<text x="589.0" y="670.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">5. Hitung CB, CF &amp; MCRS</text>
+<text x="589.0" y="689.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">S_CB (TF-IDF) + S_CF (Pearson)</text>
+<text x="589.0" y="705.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">+ S_MC (4 Aspek Berbobot)</text>
+</g>
+<clipPath id="clip-b16"><rect x="842.0" y="634.0" width="227.0" height="124.0" rx="10"/></clipPath>
+<rect x="838.0" y="630.0" width="235.0" height="132.0" rx="12" fill="#231F17" stroke="#F6C97A" stroke-width="1.6"/>
+<g clip-path="url(#clip-b16)">
+<text x="852.0" y="652.0" text-anchor="start" fill="#F6C97A" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">HMC-CF GATE</text>
+<text x="852.0" y="670.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">6. Hybrid &amp; Hard Filter</text>
+<text x="852.0" y="689.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">Redistribusi Cold-Start &amp;</text>
+<text x="852.0" y="705.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">Eliminasi pelanggar syarat</text>
+</g>
+<clipPath id="clip-b17"><rect x="842.0" y="468.0" width="227.0" height="124.0" rx="10"/></clipPath>
+<rect x="838.0" y="464.0" width="235.0" height="132.0" rx="12" fill="#1A2440" stroke="#818CF8" stroke-width="1.6"/>
+<g clip-path="url(#clip-b17)">
+<text x="852.0" y="486.0" text-anchor="start" fill="#A5B4FC" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">JSON PROOF</text>
+<text x="852.0" y="504.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">7. Kemas White-Box Proof</text>
+<text x="852.0" y="523.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">Top-K Lolos + 5 Contoh Gugur</text>
+<text x="852.0" y="539.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">Catat recommendation_logs</text>
+</g>
+<clipPath id="clip-b18"><rect x="842.0" y="302.0" width="227.0" height="124.0" rx="10"/></clipPath>
+<rect x="838.0" y="298.0" width="235.0" height="132.0" rx="12" fill="#17213A" stroke="#6366F1" stroke-width="1.6"/>
+<g clip-path="url(#clip-b18)">
+<text x="852.0" y="320.0" text-anchor="start" fill="#A5B4FC" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">UI EXPLAINABLE</text>
+<text x="852.0" y="338.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">8. Render Master-Detail</text>
+<text x="852.0" y="357.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">Kartu loker, tab Hitungan AI,</text>
+<text x="852.0" y="373.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">&amp; laci lowongan gugur</text>
+</g>
+<clipPath id="clip-b19"><rect x="842.0" y="136.0" width="227.0" height="124.0" rx="10"/></clipPath>
+<rect x="838.0" y="132.0" width="235.0" height="132.0" rx="12" fill="#162038" stroke="#3B82F6" stroke-width="1.6"/>
+<g clip-path="url(#clip-b19)">
+<text x="852.0" y="154.0" text-anchor="start" fill="#A5B4FC" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">AKSI PELAMAR</text>
+<text x="852.0" y="172.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">9. Inspeksi &amp; Klik Lamar</text>
+<text x="852.0" y="191.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">Audit vektor TF-IDF/Pearson</text>
+<text x="852.0" y="207.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">Klik Lamar (★5) / Simpan</text>
+</g>
+<clipPath id="clip-b20"><rect x="1109.0" y="468.0" width="212.0" height="124.0" rx="10"/></clipPath>
+<rect x="1105.0" y="464.0" width="220.0" height="132.0" rx="12" fill="#1A2440" stroke="#818CF8" stroke-width="1.6"/>
+<g clip-path="url(#clip-b20)">
+<text x="1119.0" y="486.0" text-anchor="start" fill="#A5B4FC" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">ATOMIC STATE</text>
+<text x="1119.0" y="504.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">10. Mutasi &amp; Re-Index</text>
+<text x="1119.0" y="523.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">POST /api/interactions</text>
+<text x="1119.0" y="539.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">Rebuild index ~1,9 ms</text>
+</g>
+<clipPath id="clip-b21"><rect x="1109.0" y="802.0" width="430.0" height="144.0" rx="10"/></clipPath>
+<rect x="1105.0" y="798.0" width="438.0" height="152.0" rx="12" fill="#10262B" stroke="#34D399" stroke-width="1.6"/>
+<g clip-path="url(#clip-b21)">
+<text x="1119.0" y="820.0" text-anchor="start" fill="#34D399" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">SYNC FIRESTORE + MIRROR</text>
+<text x="1119.0" y="838.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">11. Persistensi Dual-Engine</text>
+<text x="1119.0" y="857.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">PATCH Firestore (:8088) konkuren</text>
+<text x="1119.0" y="873.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">+ Tulis atomik .tmp -&gt; mirror JSON</text>
+</g>
+<clipPath id="clip-b22"><rect x="1346.0" y="302.0" width="194.0" height="124.0" rx="10"/></clipPath>
+<rect x="1342.0" y="298.0" width="202.0" height="132.0" rx="12" fill="#17213A" stroke="#34D399" stroke-width="1.6"/>
+<g clip-path="url(#clip-b22)">
+<text x="1356.0" y="320.0" text-anchor="start" fill="#34D399" font-family="Consolas, IBM Plex Mono, monospace" font-size="10.2" font-weight="700">AUDIT ILMIAH</text>
+<text x="1356.0" y="338.5" text-anchor="start" fill="#F8FAFC" font-family="Segoe UI, Plus Jakarta Sans, Arial, sans-serif" font-size="13" font-weight="700">12. Evaluasi Ablasi</text>
+<text x="1356.0" y="357.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">GET /api/evaluate</text>
+<text x="1356.0" y="373.0" text-anchor="start" fill="#CBD5E1" font-family="Segoe UI, Arial, sans-serif" font-size="11.2">P@3 76,4% · NDCG 95%</text>
+</g>
+<line x1="430.0" y1="264.0" x2="430.0" y2="298.0" stroke="#818CF8" stroke-width="2" marker-end="url(#arrow-indigo)"/>
+<rect x="389.5" y="263.0" width="81.0" height="17" rx="5" fill="#0B1021" stroke="#818CF8" stroke-width="0.9"/>
+<text x="430.0" y="275.0" text-anchor="middle" fill="#E2E8F0" font-family="Consolas, monospace" font-size="10.2">geser/cari</text>
+<line x1="430.0" y1="430.0" x2="430.0" y2="464.0" stroke="#818CF8" stroke-width="2" marker-end="url(#arrow-indigo)"/>
+<rect x="406.0" y="429.0" width="48.0" height="17" rx="5" fill="#0B1021" stroke="#818CF8" stroke-width="0.9"/>
+<text x="430.0" y="441.0" text-anchor="middle" fill="#E2E8F0" font-family="Consolas, monospace" font-size="10.2">JSON</text>
+<line x1="430.0" y1="798.0" x2="430.0" y2="596.0" stroke="#34D399" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+<rect x="389.5" y="679.0" width="81.0" height="17" rx="5" fill="#0B1021" stroke="#34D399" stroke-width="0.9"/>
+<text x="430.0" y="691.0" text-anchor="middle" fill="#E2E8F0" font-family="Consolas, monospace" font-size="10.2">Arc&lt;State&gt;</text>
+<line x1="545.0" y1="530.0" x2="692.0" y2="630.0" stroke="#F6C97A" stroke-width="2" marker-end="url(#arrow-gold)"/>
+<rect x="584.7" y="562.0" width="67.6" height="17" rx="5" fill="#0B1021" stroke="#F6C97A" stroke-width="0.9"/>
+<text x="618.5" y="574.0" text-anchor="middle" fill="#E2E8F0" font-family="Consolas, monospace" font-size="10.2">60 loker</text>
+<line x1="810.0" y1="696.0" x2="838.0" y2="696.0" stroke="#F6C97A" stroke-width="2" marker-end="url(#arrow-gold)"/>
+<rect x="800.0" y="678.0" width="48.0" height="17" rx="5" fill="#0B1021" stroke="#F6C97A" stroke-width="0.9"/>
+<text x="824.0" y="690.0" text-anchor="middle" fill="#E2E8F0" font-family="Consolas, monospace" font-size="10.2">skor</text>
+<line x1="955.0" y1="630.0" x2="955.0" y2="596.0" stroke="#F6C97A" stroke-width="2" marker-end="url(#arrow-gold)"/>
+<rect x="917.9" y="595.0" width="74.3" height="17" rx="5" fill="#0B1021" stroke="#F6C97A" stroke-width="0.9"/>
+<text x="955.0" y="607.0" text-anchor="middle" fill="#E2E8F0" font-family="Consolas, monospace" font-size="10.2">terfilter</text>
+<line x1="955.0" y1="464.0" x2="955.0" y2="430.0" stroke="#34D399" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+<rect x="921.2" y="429.0" width="67.6" height="17" rx="5" fill="#0B1021" stroke="#34D399" stroke-width="0.9"/>
+<text x="955.0" y="441.0" text-anchor="middle" fill="#E2E8F0" font-family="Consolas, monospace" font-size="10.2">~0,50 ms</text>
+<line x1="955.0" y1="298.0" x2="955.0" y2="264.0" stroke="#818CF8" stroke-width="2" marker-end="url(#arrow-indigo)"/>
+<rect x="927.9" y="263.0" width="54.2" height="17" rx="5" fill="#0B1021" stroke="#818CF8" stroke-width="0.9"/>
+<text x="955.0" y="275.0" text-anchor="middle" fill="#E2E8F0" font-family="Consolas, monospace" font-size="10.2">tampil</text>
+<line x1="1073.0" y1="198.0" x2="1215.0" y2="464.0" stroke="#F6C97A" stroke-width="2" marker-end="url(#arrow-gold)"/>
+<rect x="1110.2" y="313.0" width="67.6" height="17" rx="5" fill="#0B1021" stroke="#F6C97A" stroke-width="0.9"/>
+<text x="1144.0" y="325.0" text-anchor="middle" fill="#E2E8F0" font-family="Consolas, monospace" font-size="10.2">Lamar ★5</text>
+<line x1="1215.0" y1="596.0" x2="1215.0" y2="798.0" stroke="#34D399" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+<rect x="1187.9" y="679.0" width="54.2" height="17" rx="5" fill="#0B1021" stroke="#34D399" stroke-width="0.9"/>
+<text x="1215.0" y="691.0" text-anchor="middle" fill="#E2E8F0" font-family="Consolas, monospace" font-size="10.2">upsert</text>
+<line x1="1325.0" y1="530.0" x2="1443.0" y2="430.0" stroke="#34D399" stroke-width="2" marker-end="url(#arrow-emerald)"/>
+<rect x="1356.9" y="462.0" width="54.2" height="17" rx="5" fill="#0B1021" stroke="#34D399" stroke-width="0.9"/>
+<text x="1384.0" y="474.0" text-anchor="middle" fill="#E2E8F0" font-family="Consolas, monospace" font-size="10.2">metrik</text>
+</svg>

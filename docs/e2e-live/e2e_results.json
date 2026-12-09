@@ -1,72 +1,175 @@
-[
-  {
-    "test": "Koneksi & Sinkronisasi Firebase Firestore Emulator",
-    "status": "PASS",
-    "detail": "Firebase Emulator (Firestore 127.0.0.1:8088 + Auth 127.0.0.1:9098) | 60 jobs, 12 users, 336 interactions (index 2077 us)"
-  },
-  {
-    "test": "Rekomendasi Persona Dina (USR-01 — Fresh Graduate)",
-    "status": "PASS",
-    "detail": "Top-1: AI & Recommender Systems Engineer (NLP / TF-IDF)"
-  },
-  {
-    "test": "White-Box AI Inspector (TF-IDF, Pearson, Multi-Criteria, Hybrid)",
-    "status": "PASS",
-    "detail": "Seluruh vektor & rumus tampil 4 desimal"
-  },
-  {
-    "test": "Hard Constraint Filtering (Slide 14)",
-    "status": "PASS",
-    "detail": "36 lowongan tidak memenuhi syarat wajib Anda"
-  },
-  {
-    "test": "Kontras Persona Bima (USR-02 — Systems Engineer)",
-    "status": "PASS",
-    "detail": "Top-1 berubah total -> Competitive Algorithm & Distributed Rust Engineer"
-  },
-  {
-    "test": "Switch 4 Metode Algoritma Secara Live",
-    "status": "PASS",
-    "detail": "CB, CF, Hybrid Klasik, Hybrid Multi-Criteria jalan mulus"
-  },
-  {
-    "test": "Tab Aktivitas & Tetangga Collaborative Filtering (Pearson)",
-    "status": "PASS",
-    "detail": "Matriks kemiripan tetangga tampil real"
-  },
-  {
-    "test": "Tab Evaluasi Ablasi AI",
-    "status": "PASS",
-    "detail": "Precision@3 76.39%, NDCG@5 95.01%, CSR 100.0% terverifikasi"
-  },
-  {
-    "test": "Simulasi Interaktif Materi PDF Dosen (Slide 09-17)",
-    "status": "PASS",
-    "detail": "4.40 vs 3.60 & syarat tantangan >= 4.0 terverifikasi"
-  },
-  {
-    "test": "Panel Status Firebase & Katalog 60 Lowongan",
-    "status": "PASS",
-    "detail": "Terhubung langsung ke Firebase Emulator"
-  },
-  {
-    "test": "Persistensi Interaksi Real-Time ke Firestore",
-    "status": "PASS",
-    "detail": "Simpan/rating sukses (Lowongan disimpan.)"
-  },
-  {
-    "test": "Toggle Tema Gelap <-> Terang",
-    "status": "PASS",
-    "detail": "Mode terang aktif & tersimpan"
-  },
-  {
-    "test": "Responsivitas Mobile 390px",
-    "status": "PASS",
-    "detail": "Zero horizontal overflow"
-  },
-  {
-    "test": "Bukti Visual Firebase Emulator UI (:4040)",
-    "status": "PASS",
-    "detail": "Koleksi jobs, users, interactions, recommendation_logs aktif"
-  }
-]
+{
+  "version": "1.5.0",
+  "total_checks": 33,
+  "passed_checks": 33,
+  "console_errors": [],
+  "page_errors": [],
+  "http_errors": [],
+  "checks": [
+    {
+      "check": "health_version_1_5_0",
+      "passed": true,
+      "detail": "{'engine': 'KarirAI Rust Hybrid Multi-Criteria Recommender', 'index_build_micros': 3183, 'indexed_jobs': 60, 'status': 'ok', 'version': '1.5.0'}"
+    },
+    {
+      "check": "health_indexed_60_jobs",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "hero_jobs_60",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "hero_p3_76_4",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dina_has_recommendations",
+      "passed": true,
+      "detail": "AI & Recommender Systems Engineer (NLP / TF-IDF)"
+    },
+    {
+      "check": "desktop_1440_no_overflow_jobs",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "preset_bima_user_usr02",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "dina_vs_bima_top1_contrast",
+      "passed": true,
+      "detail": "AI & Recommender Systems Engineer (NLP / TF-IDF) vs Competitive Algorithm & Distributed Rust Engineer"
+    },
+    {
+      "check": "preset_bima_shows_whitebox_math",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "preset_filter_prefs_open",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "preset_filter_drawer_open",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "preset_filter_has_rejected_jobs",
+      "passed": true,
+      "detail": "5 items"
+    },
+    {
+      "check": "all_zero_sliders_equal_25_pct",
+      "passed": true,
+      "detail": "['25%', '25%', '25%', '25%']"
+    },
+    {
+      "check": "no_feed_error_on_decimal_or_neg_exp",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "activity_shows_saved_interaction",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "activity_shows_pearson_neighbors",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "lab_e2e_svg_rendered",
+      "passed": true,
+      "detail": "{'x': 158, 'y': 257.203125, 'width': 1124, 'height': 230.8125}"
+    },
+    {
+      "check": "lab_mentions_excel_842",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "lab_mentions_visio_vsdx",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "lab_ablation_76_39_and_95_01",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "lab_slide_decision_lowongan_b",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "offline_emulator_btn_no_dead_popup",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "light_theme_active",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "url_query_preset_bima_works",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "mobile_390px_no_overflow_jobs",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "mobile_390px_detail_sheet_opens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "mobile_390px_no_overflow_lab",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "mobile_375px_no_overflow_jobs",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "mobile_375px_detail_sheet_opens",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "mobile_375px_no_overflow_lab",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "zero_console_errors",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "zero_page_exceptions",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "check": "zero_http_4xx_5xx",
+      "passed": true,
+      "detail": "[]"
+    }
+  ]
+}

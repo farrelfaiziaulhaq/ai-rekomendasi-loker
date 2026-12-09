@@ -35,12 +35,11 @@ jobs:
 
       - name: Verifikasi Studi Kasus PDF Dosen & Evaluasi Precision@K
         run: |
-          cargo run -- --case-study
-          cargo run -- --eval
+          cargo run -- --audit
 
       - name: Validasi Skrip Python & Bash
         run: |
-          python3 -m py_compile scripts/download_resources.py scripts/preprocess_dataset.py
+          python3 -m py_compile scripts/download_resources.py scripts/preprocess_dataset.py scripts/generate_excel.py scripts/generate_visio.py
           bash -n run.sh setup.sh scripts/package_release.sh
 
   windows:
@@ -71,5 +70,4 @@ jobs:
       - name: Unit Test & Evaluasi AI di Windows
         run: |
           cargo test
-          cargo run -- --case-study
-          cargo run -- --eval
+          cargo run -- --audit

@@ -1,6 +1,6 @@
 @echo off
-title KarirAI - Evaluasi Ilmiah AI (Precision@K, NDCG@K, CSR)
+title KarirAI - Audit Matematis Slide Dosen & Evaluasi Ablasi AI
 cd /d "%~dp0"
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0run.ps1" -Eval
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0run.ps1" -Audit -NoBrowser
 echo.
 pause

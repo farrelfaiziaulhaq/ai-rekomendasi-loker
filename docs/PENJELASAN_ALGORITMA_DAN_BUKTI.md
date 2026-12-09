@@ -99,4 +99,5 @@ Hasil terukur pada 12 persona, 60 lowongan riil, dan 336 interaksi (`252 train /
 - **Content-Based murni**: `Precision@3 = 47.22%`, `NDCG@5 = 64.53%`, `Lolos Syarat Wajib = 43.3%`
 - **Collaborative murni**: `Precision@3 = 33.33%`, `NDCG@5 = 38.87%`, `Lolos Syarat Wajib = 43.3%`
 - **Hybrid Klasik (CB + CF)**: `Precision@3 = 63.89%`, `NDCG@5 = 70.65%`, `Lolos Syarat Wajib = 50.0%`
-- **Metode Usulan (HMC-CF)**: **`Precision@3 = 76.39%`**, **`NDCG@5 = 95.01%`**, **`Lolos Syarat Wajib = 100.0%`**, dalam waktu rata-rata **`2.24 milidetik`**!
+- **Metode Usulan (HMC-CF)**: **`Precision@3 = 76.39%`**, **`NDCG@5 = 95.01%`**, **`Lolos Syarat Wajib = 100.0%`**, dalam waktu rata-rata **`~0.50 milidetik (~499 mikrodetik)`** berkat prakomputasi `RecommenderIndex`!
+- **Workbook Excel Dinamis**: Seluruh rumus di atas juga diimplementasikan secara interaktif (tanpa *hardcode*) pada **[`docs/Perhitungan-Algoritma-KarirAI.xlsx`](Perhitungan-Algoritma-KarirAI.xlsx)** (`8 Sheet · 842 Rumus Aktif`).

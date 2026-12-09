@@ -272,3 +272,93 @@ fn build_human_explanation(
 fn round4(v: f64) -> f64 {
     (v * 10000.0).round() / 10000.0
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::ai::evaluation::run_full_evaluation_indexed;
+    use crate::firebase::DataStore;
+    use std::path::Path;
+
+    #[test]
+    fn kontras_persona_dina_vs_bima_dan_kepatuhan_syarat_seratus_persen() {
+        let seed = DataStore::load_seed_files(Path::new("__nonexistent_test_fallback__"));
+        assert_eq!(seed.jobs.len(), 60);
+        assert_eq!(seed.users.len(), 12);
+        assert_eq!(seed.interactions.len(), 336);
+
+        let index = RecommenderIndex::build(&seed.jobs, &seed.users, &seed.interactions);
+        let dina = seed.users.iter().find(|u| u.id == "USR-01").unwrap();
+        let bima = seed.users.iter().find(|u| u.id == "USR-02").unwrap();
+
+        let rec_dina = recommend_jobs_indexed(
+            RecommenderRequest {
+                user: dina,
+                jobs: &seed.jobs,
+                all_users: &seed.users,
+                interactions: &seed.interactions,
+                mode: AlgorithmMode::HybridMulticriteria,
+                apply_hard_constraints: true,
+                top_k: 5,
+                exclude_interacted_train: true,
+                include_test_in_cf: false,
+                search_query: None,
+                category_filter: None,
+            },
+            &index,
+        );
+        let rec_bima = recommend_jobs_indexed(
+            RecommenderRequest {
+                user: bima,
+                jobs: &seed.jobs,
+                all_users: &seed.users,
+                interactions: &seed.interactions,
+                mode: AlgorithmMode::HybridMulticriteria,
+                apply_hard_constraints: true,
+                top_k: 5,
+                exclude_interacted_train: true,
+                include_test_in_cf: false,
+                search_query: None,
+                category_filter: None,
+            },
+            &index,
+        );
+
+        assert!(!rec_dina.recommendations.is_empty());
+        assert!(!rec_bima.recommendations.is_empty());
+        assert_ne!(
+            rec_dina.recommendations[0].job.id,
+            rec_bima.recommendations[0].job.id
+        );
+        assert!(rec_dina
+            .recommendations
+            .iter()
+            .all(|r| r.constraints.passed));
+        assert!(rec_bima
+            .recommendations
+            .iter()
+            .all(|r| r.constraints.passed));
+        assert!(rec_dina.filtered_out_count > 0);
+    }
+
+    #[test]
+    fn evaluasi_ablasi_hmc_cf_unggul_atas_baseline() {
+        let seed = DataStore::load_seed_files(Path::new("__nonexistent_test_fallback__"));
+        let index = RecommenderIndex::build(&seed.jobs, &seed.users, &seed.interactions);
+        let report =
+            run_full_evaluation_indexed(&seed.users, &seed.jobs, &seed.interactions, &index);
+        let cb = report
+            .methods
+            .iter()
+            .find(|m| m.method_id == "cb_only")
+            .unwrap();
+        let hmc = report
+            .methods
+            .iter()
+            .find(|m| m.method_id == "proposed_hmc_cf")
+            .unwrap();
+        assert!(hmc.precision_at_3 > cb.precision_at_3 + 0.25);
+        assert!(hmc.ndcg_at_5 > 0.90);
+        assert!((hmc.constraint_satisfaction_rate - 1.0).abs() < 1e-9);
+    }
+}

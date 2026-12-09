@@ -15,6 +15,10 @@ use std::sync::Arc;
 use tokio::sync::{RwLock, Semaphore};
 use tokio::task::JoinSet;
 
+const EMBEDDED_JOBS_JSON: &str = include_str!("../data/processed/jobs_catalog.json");
+const EMBEDDED_USERS_JSON: &str = include_str!("../data/processed/users_profiles.json");
+const EMBEDDED_INTERACTIONS_JSON: &str = include_str!("../data/processed/interactions.json");
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FirebaseStatus {
     pub mode: String,
@@ -109,7 +113,7 @@ impl DataStore {
                 Some(fs_url),
                 Some(au_url),
                 Some("http://127.0.0.1:4040".to_string()),
-                "Firebase Emulator Suite (Cloud Firestore + Auth)".to_string(),
+                "Dual-Engine: Firebase Emulator (Firestore + Auth) + Mirror Lokal".to_string(),
             )
         } else if std::env::var("FIREBASE_PROJECT_ID").is_ok()
             && std::env::var("FIREBASE_API_KEY").is_ok()
@@ -122,14 +126,14 @@ impl DataStore {
                 Some(fs_url),
                 Some(au_url),
                 None,
-                "Google Firebase Cloud (Firestore REST)".to_string(),
+                "Dual-Engine: Google Firebase Cloud (Firestore REST) + Mirror Lokal".to_string(),
             )
         } else {
             (
                 None,
                 None,
                 None,
-                "Penyimpanan Lokal Siap Pakai (Firestore Mirror)".to_string(),
+                "Dual-Engine Fallback: Penyimpanan Mirror Lokal Atomik (Siap Offline)".to_string(),
             )
         };
 
@@ -203,20 +207,31 @@ impl DataStore {
         result
     }
 
-    fn load_seed_files(data_dir: &Path) -> AppDatasetState {
+    pub fn load_seed_files(data_dir: &Path) -> AppDatasetState {
         let jobs_raw = std::fs::read_to_string(data_dir.join("jobs_catalog.json"))
-            .expect("Gagal membaca data/processed/jobs_catalog.json");
+            .unwrap_or_else(|_| EMBEDDED_JOBS_JSON.to_string());
         let users_raw = std::fs::read_to_string(data_dir.join("users_profiles.json"))
-            .expect("Gagal membaca data/processed/users_profiles.json");
+            .unwrap_or_else(|_| EMBEDDED_USERS_JSON.to_string());
         let ints_raw = std::fs::read_to_string(data_dir.join("interactions.json"))
-            .expect("Gagal membaca data/processed/interactions.json");
+            .unwrap_or_else(|_| EMBEDDED_INTERACTIONS_JSON.to_string());
+
+        let jobs = serde_json::from_str(&jobs_raw).unwrap_or_else(|_| {
+            serde_json::from_str(EMBEDDED_JOBS_JSON)
+                .expect("Embedded jobs_catalog.json harus valid")
+        });
+        let users = serde_json::from_str(&users_raw).unwrap_or_else(|_| {
+            serde_json::from_str(EMBEDDED_USERS_JSON)
+                .expect("Embedded users_profiles.json harus valid")
+        });
+        let interactions = serde_json::from_str(&ints_raw).unwrap_or_else(|_| {
+            serde_json::from_str(EMBEDDED_INTERACTIONS_JSON)
+                .expect("Embedded interactions.json harus valid")
+        });
 
         AppDatasetState {
-            jobs: serde_json::from_str(&jobs_raw).expect("Format jobs_catalog.json tidak valid"),
-            users: serde_json::from_str(&users_raw)
-                .expect("Format users_profiles.json tidak valid"),
-            interactions: serde_json::from_str(&ints_raw)
-                .expect("Format interactions.json tidak valid"),
+            jobs,
+            users,
+            interactions,
         }
     }
 
@@ -229,9 +244,15 @@ impl DataStore {
     pub async fn save_mirror(&self) {
         let snap = self.snapshot().await;
         if let Ok(serialized) = serde_json::to_string_pretty(&*snap) {
+            if let Some(parent) = self.runtime_mirror_path.parent() {
+                let _ = std::fs::create_dir_all(parent);
+            }
             let tmp_path = self.runtime_mirror_path.with_extension("json.tmp");
-            if std::fs::write(&tmp_path, serialized).is_ok() {
-                let _ = std::fs::rename(&tmp_path, &self.runtime_mirror_path);
+            if std::fs::write(&tmp_path, &serialized).is_ok()
+                && std::fs::rename(&tmp_path, &self.runtime_mirror_path).is_err()
+            {
+                let _ = std::fs::write(&self.runtime_mirror_path, &serialized);
+                let _ = std::fs::remove_file(&tmp_path);
             }
         }
     }
@@ -374,7 +395,7 @@ impl DataStore {
         )
         .await?;
 
-        let sem = Arc::new(Semaphore::new(16));
+        let sem = Arc::new(Semaphore::new(24));
         let mut set: JoinSet<()> = JoinSet::new();
 
         for u in &snapshot.users {
@@ -423,7 +444,7 @@ impl DataStore {
             }
         }
 
-        for it in snapshot.interactions.iter().rev().take(80) {
+        for it in &snapshot.interactions {
             if let Ok(val) = serde_json::to_value(it) {
                 let permit = sem.clone().acquire_owned().await.ok();
                 let http = self.http.clone();
@@ -454,9 +475,20 @@ impl DataStore {
         let emu_live = self
             .http
             .get(format!("http://{emu_host}/"))
+            .timeout(std::time::Duration::from_millis(600))
             .send()
             .await
             .is_ok();
+        let ui_live = if emu_live {
+            self.http
+                .get("http://127.0.0.1:4040/")
+                .timeout(std::time::Duration::from_millis(450))
+                .send()
+                .await
+                .is_ok()
+        } else {
+            false
+        };
         let cloud_cfg = self
             .firestore_base
             .as_ref()
@@ -465,9 +497,9 @@ impl DataStore {
         let connected = emu_live || cloud_cfg;
 
         let mode = if emu_live {
-            format!("Firebase Emulator (Firestore {emu_host} + Auth {auth_host})")
+            format!("Dual-Engine: Firebase Emulator (Firestore {emu_host} + Auth {auth_host}) + Mirror Lokal")
         } else if cloud_cfg {
-            "Google Firebase Cloud (Firestore REST)".to_string()
+            "Dual-Engine: Google Firebase Cloud (Firestore REST) + Mirror Lokal".to_string()
         } else {
             self.mode_label.read().await.clone()
         };
@@ -497,22 +529,25 @@ impl DataStore {
             project_id: self.project_id.clone(),
             firestore_endpoint: fs_ep,
             auth_endpoint: au_ep,
-            emulator_ui_url: if emu_live {
+            emulator_ui_url: if ui_live {
                 Some("http://127.0.0.1:4040".into())
             } else {
-                self.emulator_ui.clone()
+                None
             },
             synced_jobs: snapshot.jobs.len(),
             synced_users: snapshot.users.len(),
             synced_interactions: snapshot.interactions.len(),
             index_build_micros: idx.build_time_micros,
-            message: if emu_live {
-                "Terhubung ke Firebase Auth & Cloud Firestore Emulator (UI: http://127.0.0.1:4040)."
+            message: if emu_live && ui_live {
+                "Dual-Engine aktif: terhubung ke Firebase Auth & Cloud Firestore Emulator (UI: http://127.0.0.1:4040) + mirror lokal atomik."
+                    .into()
+            } else if emu_live {
+                "Dual-Engine aktif: terhubung ke Firebase Auth (:9098) & Cloud Firestore Emulator (:8088) + mirror lokal atomik."
                     .into()
             } else if cloud_cfg {
-                "Terhubung ke Google Cloud Firestore produksi.".into()
+                "Dual-Engine aktif: terhubung ke Google Cloud Firestore produksi + mirror lokal atomik.".into()
             } else {
-                "Berjalan dalam mode penyimpanan lokal siap pakai. Jalankan run-emulator.bat atau ./run.sh --emulator untuk membuka dashboard Firestore :4040."
+                "Berjalan mulus pada Dual-Engine Mirror Lokal Atomik (100% fitur AI aktif tanpa perlu Java/Node)."
                     .into()
             },
         }

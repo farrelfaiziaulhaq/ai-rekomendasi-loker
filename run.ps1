@@ -1,16 +1,16 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-  Peluncur 1-klik KarirAI (Rust + Google Firebase Emulator Suite).
-  Secara default langsung menyalakan Firebase Auth (:9098), Cloud Firestore (:8088),
-  Emulator UI (:4040), sinkronisasi otomatis dataset ke Firestore, dan server web (:3000).
+  Peluncur 1-klik KarirAI v1.5.0 (Rust + Dual-Engine Google Firebase & Mirror Lokal Atomik).
+  Menyalakan Firebase Auth (:9098), Cloud Firestore (:8088), & Emulator UI (:4040) bila tersedia,
+  atau otomatis beralih mulus ke Dual-Engine Mirror Lokal tanpa gagal bila Java/Firebase CLI absen.
 .EXAMPLE
-  .\run.ps1             # Jalan penuh E2E (Firebase Emulator + Sync DB + Web :3000)
-  .\run.ps1 -Reset      # Reset data ke kondisi awal lalu jalankan server + Firestore
-  .\run.ps1 -Eval       # Cetak tabel evaluasi ablasi Precision@K & NDCG@K di terminal
-  .\run.ps1 -CaseStudy  # Cetak verifikasi angka studi kasus slide PDF dosen
-  .\run.ps1 -NoEmulator # Jalankan mode penyimpanan lokal mirror tanpa Firebase Emulator
-  .\run.ps1 -NoBrowser  # Jalankan tanpa membuka tab browser otomatis
+  .\run.ps1                  # Jalan penuh E2E (Dual-Engine Firebase / Auto-Failover + Web :3000)
+  .\run.ps1 -Preset bima     # Buka langsung skenario kontras Bima + Hitungan AI
+  .\run.ps1 -Preset lab      # Buka langsung tab Evaluasi AI, Slide Dosen & Alur E2E
+  .\run.ps1 -Reset           # Reset data ke kondisi awal lalu jalankan server
+  .\run.ps1 -Audit           # Cetak studi kasus slide PDF dosen + evaluasi ablasi di terminal
+  .\run.ps1 -NoEmulator      # Mode instan <1 detik tanpa menyalakan emulator Java
 #>
 param(
     [switch]$Emulator,
@@ -18,8 +18,10 @@ param(
     [switch]$Reset,
     [switch]$Eval,
     [switch]$CaseStudy,
+    [switch]$Audit,
     [switch]$Release,
-    [switch]$NoBrowser
+    [switch]$NoBrowser,
+    [string]$Preset = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -28,11 +30,13 @@ Set-Location $PSScriptRoot
 $cargo  = Join-Path $env:USERPROFILE ".cargo\bin"
 $npmBin = Join-Path $env:APPDATA "npm"
 $env:Path = "$cargo;$npmBin;$env:Path"
-if (-not $env:JAVA_TOOL_OPTIONS) { $env:JAVA_TOOL_OPTIONS = "-Xms16m -Xmx192m -XX:+UseSerialGC" }
+if (-not $env:JAVA_TOOL_OPTIONS) {
+    $env:JAVA_TOOL_OPTIONS = "-Xms16m -Xmx160m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:CICompilerCount=1 -XX:ReservedCodeCacheSize=32m -XX:CompressedClassSpaceSize=32m -XX:MaxMetaspaceSize=96m -Xss512k"
+}
 
-function Write-Ok($msg)   { Write-Host "[OK] $msg" -ForegroundColor Green }
-function Write-Info($msg) { Write-Host "[..] $msg" -ForegroundColor Yellow }
-function Stop-Fail($msg)  { Write-Host "[X]  $msg" -ForegroundColor Red; exit 1 }
+function Write-Ok($msg)   { Write-Host "[OK]   $msg" -ForegroundColor Green }
+function Write-Info($msg) { Write-Host "[INFO] $msg" -ForegroundColor Yellow }
+function Stop-Fail($msg)  { Write-Host "[X]    $msg" -ForegroundColor Red; exit 1 }
 
 function Get-JavaMajor([string]$JavaExe) {
     try {
@@ -93,81 +97,102 @@ function Test-TcpPort([string]$HostName, [int]$Port) {
     $client = New-Object System.Net.Sockets.TcpClient
     try {
         $iar = $client.BeginConnect($HostName, $Port, $null, $null)
-        if (-not $iar.AsyncWaitHandle.WaitOne(500, $false)) { return $false }
+        if (-not $iar.AsyncWaitHandle.WaitOne(450, $false)) { return $false }
         $client.EndConnect($iar)
         return $true
     } catch { return $false } finally { $client.Close() }
 }
 
-# Secara default menyalakan Firebase Emulator untuk mode web agar langsung konek ke database
-$wantEmulator = (-not $NoEmulator) -and (-not $Eval) -and (-not $CaseStudy)
+$isCliAudit = $Eval -or $CaseStudy -or $Audit
+$wantEmulator = (-not $NoEmulator) -and (-not $isCliAudit)
 if ($Emulator) { $wantEmulator = $true }
 
 $emuProc = $null
 try {
     if ($wantEmulator) {
-        $hasJava21 = Ensure-Java21
-        if (-not (Get-Command firebase -ErrorAction SilentlyContinue) -or -not $hasJava21) {
-            Write-Info "Dependensi Firebase Emulator belum lengkap. Menjalankan setup.ps1..."
-            & powershell -NoProfile -ExecutionPolicy Bypass -File "$PSScriptRoot\setup.ps1" -EmulatorDeps
-            $null = Ensure-Java21
-        }
-        $env:FIRESTORE_EMULATOR_HOST     = "127.0.0.1:8088"
-        $env:FIREBASE_AUTH_EMULATOR_HOST = "127.0.0.1:9098"
-        $env:FIREBASE_PROJECT_ID         = "demo-karir-ai"
-        $env:FIREBASE_API_KEY            = "demo-karir-ai-key"
-
         if ((Test-TcpPort "127.0.0.1" 8088) -and (Test-TcpPort "127.0.0.1" 9098)) {
+            $env:FIRESTORE_EMULATOR_HOST     = "127.0.0.1:8088"
+            $env:FIREBASE_AUTH_EMULATOR_HOST = "127.0.0.1:9098"
+            $env:FIREBASE_PROJECT_ID         = "demo-karir-ai"
+            $env:FIREBASE_API_KEY            = "demo-karir-ai-key"
             Write-Ok "Firebase Emulator Suite sudah aktif (Firestore :8088, Auth :9098, UI :4040)"
         } else {
-            Write-Info "Menyalakan Firebase Emulator Suite (Auth :9098, Firestore :8088, UI :4040)..."
-            $emuProc = Start-Process -FilePath "cmd.exe" `
-                -ArgumentList "/c firebase emulators:start --project demo-karir-ai --only auth,firestore > .firebase-emulator.log 2>&1" `
-                -WorkingDirectory $PSScriptRoot -WindowStyle Hidden -PassThru
-            $ready = $false
-            for ($i = 0; $i -lt 90; $i++) {
-                if ($emuProc.HasExited) {
-                    if (Test-Path ".firebase-emulator.log") { Get-Content ".firebase-emulator.log" -Tail 30 }
-                    Stop-Fail "Firebase Emulator berhenti sebelum siap."
+            $hasJava21 = Ensure-Java21
+            $hasFirebase = $null -ne (Get-Command firebase -ErrorAction SilentlyContinue)
+            if ($hasJava21 -and $hasFirebase) {
+                Write-Info "Menyalakan Firebase Emulator Suite (Auth :9098, Firestore :8088, UI :4040)..."
+                $emuProc = Start-Process -FilePath "cmd.exe" `
+                    -ArgumentList "/c firebase emulators:start --project demo-karir-ai > .firebase-emulator.log 2>&1" `
+                    -WorkingDirectory $PSScriptRoot -WindowStyle Hidden -PassThru
+                $ready = $false
+                for ($i = 0; $i -lt 45; $i++) {
+                    if ($emuProc.HasExited) { break }
+                    if ((Test-TcpPort "127.0.0.1" 8088) -and (Test-TcpPort "127.0.0.1" 9098)) {
+                        $ready = $true
+                        break
+                    }
+                    Start-Sleep -Seconds 1
                 }
-                if ((Test-TcpPort "127.0.0.1" 8088) -and (Test-TcpPort "127.0.0.1" 9098)) {
-                    $ready = $true
-                    break
+                if ($ready) {
+                    $env:FIRESTORE_EMULATOR_HOST     = "127.0.0.1:8088"
+                    $env:FIREBASE_AUTH_EMULATOR_HOST = "127.0.0.1:9098"
+                    $env:FIREBASE_PROJECT_ID         = "demo-karir-ai"
+                    $env:FIREBASE_API_KEY            = "demo-karir-ai-key"
+                    Write-Ok "Cloud Firestore Emulator aktif di http://127.0.0.1:8088 (UI: http://127.0.0.1:4040)"
+                } else {
+                    Write-Info "Firebase Emulator tidak dapat dimulai saat ini -> Beralih otomatis ke Dual-Engine Mirror Lokal Atomik."
+                    Remove-Item Env:\FIRESTORE_EMULATOR_HOST -ErrorAction SilentlyContinue
+                    Remove-Item Env:\FIREBASE_AUTH_EMULATOR_HOST -ErrorAction SilentlyContinue
                 }
-                Start-Sleep -Seconds 1
+            } else {
+                Write-Info "Java 21 / Firebase CLI tidak ditemukan -> Beralih otomatis ke Dual-Engine Mirror Lokal Atomik (100% fitur AI aktif)."
+                Remove-Item Env:\FIRESTORE_EMULATOR_HOST -ErrorAction SilentlyContinue
+                Remove-Item Env:\FIREBASE_AUTH_EMULATOR_HOST -ErrorAction SilentlyContinue
             }
-            if (-not $ready) {
-                if (Test-Path ".firebase-emulator.log") { Get-Content ".firebase-emulator.log" -Tail 30 }
-                Stop-Fail "Waktu tunggu Firebase Emulator habis."
-            }
-            Write-Ok "Cloud Firestore Emulator aktif di http://127.0.0.1:8088 (UI: http://127.0.0.1:4040)"
         }
+    } else {
+        Remove-Item Env:\FIRESTORE_EMULATOR_HOST -ErrorAction SilentlyContinue
+        Remove-Item Env:\FIREBASE_AUTH_EMULATOR_HOST -ErrorAction SilentlyContinue
     }
 
     $appArgs = @()
     if ($Reset)     { $appArgs += "--reset" }
-    if ($Eval)      { $appArgs += "--eval" }
-    if ($CaseStudy) { $appArgs += "--case-study" }
+    if ($Audit)     { $appArgs += "--audit" }
+    else {
+        if ($Eval)      { $appArgs += "--eval" }
+        if ($CaseStudy) { $appArgs += "--case-study" }
+    }
 
-    $prebuiltExe = Join-Path $PSScriptRoot "karir-ai.exe"
-    $shouldOpenBrowser = (-not $NoBrowser) -and (-not $Eval) -and (-not $CaseStudy)
+    $portNum = 3000
+    if ($env:PORT -and ($env:PORT -as [int])) { $portNum = [int]$env:PORT }
+    $targetUrl = "http://127.0.0.1:$portNum"
+    if ($Preset -ne "") {
+        $targetUrl = "${targetUrl}/?preset=$([uri]::EscapeDataString($Preset))"
+    }
 
+    $shouldOpenBrowser = (-not $NoBrowser) -and (-not $isCliAudit)
     if ($shouldOpenBrowser) {
-        Start-Job -ScriptBlock {
-            for ($i = 0; $i -lt 30; $i++) {
+        Start-Job -ArgumentList $portNum, $targetUrl -ScriptBlock {
+            param($p, $u)
+            for ($i = 0; $i -lt 40; $i++) {
                 Start-Sleep -Milliseconds 500
                 try {
-                    $c = New-Object System.Net.Sockets.TcpClient("127.0.0.1", 3000)
+                    $c = New-Object System.Net.Sockets.TcpClient("127.0.0.1", $p)
                     $c.Close()
-                    Start-Process "http://127.0.0.1:3000"
+                    Start-Process $u
                     break
                 } catch {}
             }
         } | Out-Null
     }
 
-    if (Test-Path $prebuiltExe) {
-        if ($Reset -and -not $Eval -and -not $CaseStudy) {
+    $prebuiltExe = Join-Path $PSScriptRoot "karir-ai.exe"
+    $releaseTargetExe = Join-Path $PSScriptRoot "target\release\karir-ai.exe"
+    $hasCargoToml = Test-Path (Join-Path $PSScriptRoot "Cargo.toml")
+
+    # Di dalam paket ZIP rilis (tanpa Cargo.toml), langsung gunakan karir-ai.exe
+    if ((-not $hasCargoToml) -and (Test-Path $prebuiltExe)) {
+        if ($Reset -and -not $isCliAudit) {
             & $prebuiltExe --reset
             & $prebuiltExe
             exit $LASTEXITCODE
@@ -176,14 +201,54 @@ try {
         exit $LASTEXITCODE
     }
 
-    if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) {
+    # Di repositori source: gunakan biner prebuilt bila lebih baru dari src/ & static/, atau bila cargo tidak terpasang
+    $hasCargo = $null -ne (Get-Command cargo -ErrorAction SilentlyContinue)
+    $candidateExe = $null
+    if (Test-Path $releaseTargetExe) { $candidateExe = $releaseTargetExe }
+    elseif (Test-Path $prebuiltExe)  { $candidateExe = $prebuiltExe }
+
+    $useBinDirectly = $false
+    if ($candidateExe) {
+        if (-not $hasCargo) {
+            $useBinDirectly = $true
+        } else {
+            $binTime = (Get-Item $candidateExe).LastWriteTimeUtc
+            $latestSrc = Get-ChildItem -Path (Join-Path $PSScriptRoot "src"), (Join-Path $PSScriptRoot "static") -Recurse -File -ErrorAction SilentlyContinue |
+                Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1
+            if (-not $latestSrc -or $binTime -ge $latestSrc.LastWriteTimeUtc) {
+                $useBinDirectly = $true
+            }
+        }
+    }
+
+    if ($useBinDirectly -and $candidateExe) {
+        if ($Reset -and -not $isCliAudit) {
+            & $candidateExe --reset
+            & $candidateExe
+            exit $LASTEXITCODE
+        }
+        & $candidateExe @appArgs
+        exit $LASTEXITCODE
+    }
+
+    if (-not $hasCargo) {
         Stop-Fail "Rust/Cargo belum terpasang dan karir-ai.exe tidak ditemukan."
     }
 
     if ($Release) {
-        cargo run --release -- @appArgs
+        if ($Reset -and -not $isCliAudit) {
+            cargo run --release -- --reset
+            cargo run --release
+        } else {
+            cargo run --release -- @appArgs
+        }
     } else {
-        cargo run -- @appArgs
+        if ($Reset -and -not $isCliAudit) {
+            cargo run -- --reset
+            cargo run
+        } else {
+            cargo run -- @appArgs
+        }
     }
 } finally {
     if ($null -ne $emuProc -and -not $emuProc.HasExited) {
